@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Solstra — the AI-native classroom</title>
+<meta name="description" content="Solstra is a concept prototype of the classroom delivery layer made AI-native: AI proposes at speed, a named human decides every judgement that reaches a learner. An independent concept by Saqub Hussain — not affiliated with Anthropic or Google." />
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f8f3ea" />
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#061315" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3CradialGradient id='g' cx='40%25' cy='33%25' r='78%25'%3E%3Cstop offset='0%25' stop-color='%23ffe6a3'/%3E%3Cstop offset='34%25' stop-color='%23f6b53f'/%3E%3Cstop offset='72%25' stop-color='%23ef9a24'/%3E%3Cstop offset='100%25' stop-color='%23dd7d14'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='22' fill='%230e2427'/%3E%3Cg transform='translate(50 50) scale(.74) translate(-50 -50)'%3E%3Cpolygon fill='url(%23g)' points='50,2 59.1,31.1 87.5,20.1 70.5,45.3 96.8,60.7 66.4,63.1 70.8,93.2 50,71 29.2,93.2 33.6,63.1 3.2,60.7 29.5,45.3 12.5,20.1 40.9,31.1'/%3E%3C/g%3E%3C/svg%3E" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Solstra" />
+<meta property="og:title" content="Solstra — the classroom that grows with every child" />
+<meta property="og:description" content="The classroom delivery layer, made AI-native: AI proposes at speed; a named human decides every judgement that reaches a learner. A concept prototype by Saqub Hussain." />
+<meta property="og:url" content="https://classroom.plantbotcomputing.co.uk/showcase" />
+<meta property="og:image" content="https://classroom.plantbotcomputing.co.uk/og-card.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Solstra — the classroom that grows with every child" />
+<meta name="twitter:description" content="AI proposes. A human decides. A concept prototype of the AI-native classroom delivery layer, by Saqub Hussain." />
+<meta name="twitter:image" content="https://classroom.plantbotcomputing.co.uk/og-card.png" />
+<style>
+  :root{
+    /* Solstra — Dawn Paper ground, petrol structure, Solar Gold brilliance. */
+    --bg:#f8f3ea; --surface:#fffdf8; --surface-2:#f1e9d9; --ink:#132528; --ink-2:#425254; --ink-3:#5a6969;
+    --line:#e4dac7; --accent:#0d5553; --accent-strong:#093a39; --accent-tint:#e0ebe4; --accent-ink:#093f3e;
+    --sun:#d98f16; --sun-bright:#f3a72e; --flare:#ffce5c; --sun-tint:#fbeed3; --sun-ink:#8a5a06; --on-sun:#241605;
+    --warm:#b05c21; --warm-tint:#f7e7d7;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  }
+  @media (prefers-color-scheme:dark){:root{--bg:#061315;--surface:#0d2023;--surface-2:#132a2d;--ink:#eaf1ee;--ink-2:#b5c4c0;--ink-3:#8aa09f;--line:#1c3134;--accent:#43c1ba;--accent-strong:#68d4cd;--accent-tint:#0e3634;--accent-ink:#9fe4de;--sun:#f0b04a;--sun-bright:#f6b53f;--flare:#ffce5c;--sun-tint:#33270e;--sun-ink:#f6d391;--on-sun:#241605;--warm:#d78d4d;--warm-tint:#33210f;}}
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased;}
+  a{color:var(--accent-ink);text-decoration:none;}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px;}
+  .btn{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;padding:11px 18px;border-radius:10px;border:1px solid var(--sun);background:var(--sun-bright);color:var(--on-sun);transition:background .15s;}
+  .btn:hover{background:var(--flare);}
+  .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line);}
+  .btn.ghost:hover{background:var(--surface-2);border-color:color-mix(in srgb,var(--sun) 45%,var(--line));}
+  .eyebrow{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--sun-ink);}
+
+  header.nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--surface) 86%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);}
+  header.nav .in{display:flex;align-items:center;gap:12px;padding:12px 24px;max-width:1080px;margin:0 auto;}
+  .logo{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-weight:600;font-size:19px;letter-spacing:-.01em;}
+  .logo .o{color:var(--sun);}
+  .logo .mark{width:28px;height:28px;display:grid;place-items:center;flex:none;}
+  .logo .mark svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 8px rgba(243,167,46,.5)) drop-shadow(0 0 22px rgba(243,167,46,.25));}
+  .nav .sp{flex:1;}
+  .nav .links{display:flex;align-items:center;gap:8px;}
+  @media (max-width:620px){.nav .links .ghost{display:none;}}
+
+  .hero{padding:72px 0 48px;position:relative;overflow:hidden;}
+  .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(80% 90% at 82% -14%,color-mix(in srgb,var(--sun-bright) 26%,transparent),transparent 62%);pointer-events:none;}
+  .hero h1{font-family:var(--serif);font-size:clamp(34px,6vw,58px);line-height:1.06;letter-spacing:-.02em;margin:14px 0 18px;max-width:16ch;text-wrap:balance;}
+  .hero h1 u{text-decoration:none;box-shadow:inset 0 -.32em 0 color-mix(in srgb,var(--sun-bright) 38%,transparent);}
+  .hero p.lead{font-size:19px;color:var(--ink-2);max-width:60ch;margin:0 0 26px;}
+  .hero .cta{display:flex;gap:12px;flex-wrap:wrap;}
+  .hero .micro{margin-top:22px;font-size:12.5px;color:var(--ink-3);display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+  .pill{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:20px;background:var(--sun-tint);color:var(--sun-ink);}
+  .pill .d{width:7px;height:7px;border-radius:50%;background:var(--sun);}
+
+  section{padding:56px 0;border-top:1px solid var(--line);}
+  h2{font-family:var(--serif);font-size:clamp(24px,3.4vw,34px);letter-spacing:-.01em;margin:8px 0 12px;text-wrap:balance;}
+  .sub{color:var(--ink-2);max-width:62ch;font-size:16.5px;}
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;}
+  @media (max-width:760px){.split{grid-template-columns:1fr;}}
+  .quotecard{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:0 8px 30px rgba(20,26,24,.06);}
+  .quotecard .q{font-family:var(--serif);font-size:18px;line-height:1.5;color:var(--ink);}
+  .quotecard .a{font-size:12.5px;color:var(--ink-3);margin-top:10px;}
+
+  .feat{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px;}
+  @media (max-width:880px){.feat{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:560px){.feat{grid-template-columns:1fr;}}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;}
+  .card .ic{width:38px;height:38px;border-radius:10px;background:var(--accent-tint);color:var(--accent-ink);display:grid;place-items:center;margin-bottom:12px;}
+  .card .ic svg{width:20px;height:20px;}
+  .card h3{font-size:16px;margin:0 0 6px;letter-spacing:-.01em;}
+  .card p{font-size:13.5px;color:var(--ink-2);margin:0;line-height:1.55;}
+  .card .tag{display:inline-block;margin-top:10px;font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--sun-ink);background:var(--sun-tint);padding:3px 8px;border-radius:6px;}
+
+  .trust{background:var(--surface-2);border-radius:18px;padding:32px;border:1px solid var(--line);}
+  .trust ul{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px 24px;}
+  @media (max-width:640px){.trust ul{grid-template-columns:1fr;}}
+  .trust li{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--ink-2);}
+  .trust li svg{width:18px;height:18px;color:var(--accent);flex:none;margin-top:2px;}
+  .trust li b{color:var(--ink);}
+
+  .final{text-align:center;padding:64px 24px;}
+  .final h2{max-width:20ch;margin:0 auto 14px;}
+  .final .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:8px;}
+
+  footer{border-top:1px solid var(--line);padding:26px 24px 48px;color:var(--ink-3);font-size:12px;line-height:1.6;}
+  footer .in{max-width:1080px;margin:0 auto;}
+  footer b{color:var(--ink-2);}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id="solstraGrad" cx="40%" cy="33%" r="78%">
+      <stop offset="0%" stop-color="#ffe6a3"/><stop offset="34%" stop-color="#f6b53f"/><stop offset="72%" stop-color="#ef9a24"/><stop offset="100%" stop-color="#dd7d14"/>
+    </radialGradient>
+    <symbol id="solstraStar" viewBox="0 0 100 100">
+      <polygon fill="url(#solstraGrad)" points="50,2 59.1,31.1 87.5,20.1 70.5,45.3 96.8,60.7 66.4,63.1 70.8,93.2 50,71 29.2,93.2 33.6,63.1 3.2,60.7 29.5,45.3 12.5,20.1 40.9,31.1"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="nav">
+  <div class="in">
+    <div class="logo"><span class="mark"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#solstraStar"/></svg></span><span class="wm">S<span class="o">o</span>lstra</span></div>
+    <div class="sp"></div>
+    <div class="links">
+      <a class="btn ghost" href="/thesis">The thesis</a>
+      <a class="btn" href="/classroom">Open the live classroom →</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="hero">
+  <div class="wrap">
+    <div class="eyebrow">The classroom that grows with every child</div>
+    <h1>The classroom, rebuilt so a human keeps the <u>grader's seat</u>.</h1>
+    <p class="lead">Solstra is a concept prototype of the layer a school actually runs on — units, live teaching, marking, a gradebook — reimagined so AI <b>proposes</b> at speed and a named human decides every judgement that reaches a learner. The responsible-AI guardrails live <b>inside the platform</b>, not bolted onto a side-tool.</p>
+    <div class="cta">
+      <a class="btn" href="/classroom">Open the live classroom →</a>
+      <a class="btn ghost" href="/thesis">Read the thinking</a>
+    </div>
+    <div class="micro"><span class="pill"><span class="d"></span>Runs on Claude in the live demo</span> · concept prototype · simulated or gated-live AI · wholly synthetic, pseudonymised data</div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap split">
+    <div>
+      <div class="eyebrow">Why it exists</div>
+      <h2>Google Classroom owns the layer. This reimagines that layer — AI-native.</h2>
+      <p class="sub">The tools that entered classrooms recently sit <em>beside</em> the system a school runs on, as a teacher's side-tool. Solstra rebuilds the system itself, AI-first, as a working concept: the model drafts, clusters and flags; the teacher stays the marker of record; and the trust controls are the point, not the fine print.</p>
+    </div>
+    <div class="quotecard">
+      <div class="q">"AI drafts, clusters and flags at speed. A named human decides what is correct and signs every grade a learner sees. That line does not move — no matter how good the model gets."</div>
+      <div class="a">— the Solstra design principle</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">What's inside</div>
+    <h2>Everything a classroom needs — and the things Google Classroom can't do.</h2>
+    <div class="feat">
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+        <h3>Live checkpoints</h3>
+        <p>The class hits a mastery checkpoint; the model groups the wrong answers into proposed patterns. You review, approve a 60-second re-teach for just those pupils, and decide to progress the class.</p>
+        <span class="tag">AI proposes · you decide</span>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2 4 5v6c0 5 3.4 7.7 8 9 4.6-1.3 8-4 8-9V5l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></div>
+        <h3>Human-first marking</h3>
+        <p>You mark against the rubric <em>before</em> the AI's suggestion is revealed — and you can't sign without your own mark. When the model reads a wrong answer as fine, the human is what catches it.</p>
+        <span class="tag">Marker of record</span>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg></div>
+        <h3>Assistants</h3>
+        <p>Teacher-built, subject-specific helpers with guardrails baked in — hints not answers, on-topic only, and "that's one for your teacher" when out of scope. Under-13 is teacher-mediated with no pupil accounts.</p>
+        <span class="tag">Guardrailed · on Claude</span>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5a2 2 0 0 1 2-2h13v18H6a2 2 0 0 1-2-2V5Z"/><path d="M8 7h7M8 11h7"/></svg></div>
+        <h3>Grounded notebook</h3>
+        <p>Answers <b>only</b> from the teacher's approved sources, cites which one it used, and when the answer isn't there it says so. Grounded, or silent — no open-web guessing near children.</p>
+        <span class="tag">Cited · source-only</span>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.5 8.6 8.6 0 0 1-4-1L3 20l1-5.5a8.4 8.4 0 0 1-1-4A8.5 8.5 0 0 1 12.5 3 8.4 8.4 0 0 1 21 11.5Z"/></svg></div>
+        <h3>Class stream</h3>
+        <p>Teachers post announcements and materials; pupils ask and respond. Nothing a pupil posts reaches the class until a teacher approves it — human-gated by design.</p>
+        <span class="tag">Human-gated</span>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 4 6v6c0 5 3.4 7.7 8 9 4.6-1.3 8-4 8-9V6l-8-3Z"/></svg></div>
+        <h3>Trust Ledger</h3>
+        <p>Governance as the architecture, not a buried PDF: human-marker-of-record and shadow-mode locked on, pseudonymisation and the under-13 rule enforced, a DPIA gate, and a session log of every step.</p>
+        <span class="tag">Locked on in the prototype</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="trust">
+      <div class="eyebrow">Responsible by design</div>
+      <h2 style="margin-top:8px">The guardrails are the architecture.</h2>
+      <p class="sub">Solstra is built so that improving model capability expands what AI <em>assists with</em> while the human-accountability core stays exactly where it is.</p>
+      <ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m20 6-11 11-5-5"/></svg><span><b>Human as the marker of record</b> — the model never awards a grade.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m20 6-11 11-5-5"/></svg><span><b>Shadow-mode only</b> — AI runs alongside human marking, never on a live grade.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m20 6-11 11-5-5"/></svg><span><b>Pseudonymised inputs</b> — names never reach the model.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m20 6-11 11-5-5"/></svg><span><b>DPIA-gated</b> — any live pupil-data use is blocked until the paperwork is done.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m20 6-11 11-5-5"/></svg><span><b>Under-13 pattern</b> — no pupil AI accounts; teacher-mediated throughout.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m20 6-11 11-5-5"/></svg><span><b>Grounded, or silent</b> — sources and citations, never open-web guessing.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap split">
+    <div>
+      <div class="eyebrow">Who built it</div>
+      <h2>Built by a computing teacher who runs this layer every day.</h2>
+      <p class="sub">Solstra is an independent concept by <b>Saqub Hussain</b> — author of a complete, exam-mapped Reception-to-Year-11 computing curriculum published openly at <a href="https://plantbotcomputing.co.uk">plantbotcomputing.co.uk</a>, and the builder of the working prototype. It runs a real Year 5 unit end to end. The delivery layer isn't a theory here — it's a daily practice, rebuilt the way it should be.</p>
+    </div>
+    <div class="quotecard">
+      <div class="q">"I run the classroom-delivery layer daily, and I've drawn the line for where AI can and can't touch assessment — around children, under regulation. Solstra is what the AI-native version looks like when a human stays accountable."</div>
+      <div class="a">— Saqub Hussain</div>
+    </div>
+  </div>
+</section>
+
+<div class="final">
+  <div class="eyebrow">See it working</div>
+  <h2>The whole concept is interactive — and it runs on gated, real Claude.</h2>
+  <p class="sub" style="margin:0 auto">Open the classroom, run the Gate Rescue, catch the confident-wrong mark, ask the grounded notebook a question it has to refuse. Every claim on this page is one click away.</p>
+  <div class="cta">
+    <a class="btn" href="/classroom">Open the live classroom →</a>
+    <a class="btn ghost" href="/thesis">Read the thesis</a>
+  </div>
+</div>
+</main>
+
+<footer><div class="in"><b>Solstra</b> is an independent concept prototype by Saqub Hussain. The AI is simulated, or gated-live Claude behind a server-side proxy; all learners, responses and marks shown are wholly synthetic and pseudonymised; it shows no real learner results and makes no attainment, progress or improvement claim. The referenced curriculum is authored and published, not "adopted." Solstra is <b>not affiliated with, endorsed by, or connected to Anthropic or Google</b>; "Claude" is a trademark of Anthropic and is referenced only to describe the model the live demo calls.</div></footer>
+</body>
+</html>

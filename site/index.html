@@ -1,0 +1,1085 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Solstra — the AI-native classroom (concept prototype)</title>
+<meta name="description" content="Solstra is an interactive concept prototype of an AI-native classroom: AI proposes at speed, a named human decides every judgement that reaches a learner. Simulated or gated-live AI; wholly synthetic records. An independent concept by Saqub Hussain — not affiliated with Anthropic or Google." />
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f8f3ea" />
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#061315" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3CradialGradient id='g' cx='40%25' cy='33%25' r='78%25'%3E%3Cstop offset='0%25' stop-color='%23ffe6a3'/%3E%3Cstop offset='34%25' stop-color='%23f6b53f'/%3E%3Cstop offset='72%25' stop-color='%23ef9a24'/%3E%3Cstop offset='100%25' stop-color='%23dd7d14'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='22' fill='%230e2427'/%3E%3Cg transform='translate(50 50) scale(.74) translate(-50 -50)'%3E%3Cpolygon fill='url(%23g)' points='50,2 59.1,31.1 87.5,20.1 70.5,45.3 96.8,60.7 66.4,63.1 70.8,93.2 50,71 29.2,93.2 33.6,63.1 3.2,60.7 29.5,45.3 12.5,20.1 40.9,31.1'/%3E%3C/g%3E%3C/svg%3E" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Solstra" />
+<meta property="og:title" content="Solstra — the classroom that grows with every child" />
+<meta property="og:description" content="A concept prototype of the AI-native classroom delivery layer: AI proposes at speed; a named human decides every judgement that reaches a learner. Wholly synthetic data. An independent concept by Saqub Hussain." />
+<meta property="og:url" content="https://classroom.plantbotcomputing.co.uk/" />
+<meta property="og:image" content="https://classroom.plantbotcomputing.co.uk/og-card.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Solstra — the classroom that grows with every child" />
+<meta name="twitter:description" content="AI proposes. A human decides. A concept prototype of the AI-native classroom delivery layer, by Saqub Hussain." />
+<meta name="twitter:image" content="https://classroom.plantbotcomputing.co.uk/og-card.png" />
+
+<style>
+  /* ============================================================
+     SOLSTRA — interactive concept prototype (sol+astra · the classroom that grows with every child)
+     Concept & build: Saqub Hussain. Simulated AI. Wholly synthetic,
+     pseudonymised records. Session-only state (resets on reload).
+     No backend, live use, publication, export or completed DPIA.
+     Not affiliated with Anthropic or Google.
+     Design + accessibility + honesty hardened via a multi-model design
+     panel and independent adversarial audits (archived in the project lane).
+     ============================================================ */
+  @property --p { syntax: '<number>'; inherits: false; initial-value: 0; }
+  :root {
+    /* Solstra — teal-ink structure, Dawn Paper ground, Solar Gold for everything the AI proposes. */
+    --bg: #f8f3ea; --surface: #fffdf8; --surface-2: #f1e9d9; --surface-3: #e9dfca;
+    --ink: #132528; --ink-2: #425254; --ink-3: #5a6969; --line: #e4dac7; --line-2: #d2c5ab;
+    --accent: #0d5553; --accent-strong: #093a39; --accent-tint: #e0ebe4; --accent-ink: #093f3e;
+    --good: #2e8757; --good-tint: #e2efe2; --good-ink: #1f6b41;
+    --warn: #b05c21; --warn-tint: #f7e7d7; --warn-ink: #86431a;
+    --bad:  #bf4340; --bad-tint:  #f7e2de; --bad-ink:  #93332d;
+    --sun: #d98f16; --sun-tint:#fbeed3; --sun-ink:#8a5a06; --sun-bright:#f3a72e; --flare:#ffce5c;
+    --on-filled: #ffffff; --on-sun: #241605;
+    --radius: 11px; --radius-sm: 8px;
+    --shadow-1: 0 1px 2px rgba(9,58,57,.07), 0 1px 3px rgba(9,58,57,.06);
+    --shadow-2: 0 6px 24px rgba(9,58,57,.12), 0 2px 6px rgba(9,58,57,.07);
+    --shadow-3: 0 18px 50px rgba(9,58,57,.24), 0 6px 16px rgba(9,58,57,.13);
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --mono: ui-monospace, "SFMono-Regular", "Cascadia Code", "Consolas", "Liberation Mono", monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg:#061315; --surface:#0d2023; --surface-2:#132a2d; --surface-3:#1a3539;
+      --ink:#eaf1ee; --ink-2:#b5c4c0; --ink-3:#8aa09f; --line:#1c3134; --line-2:#2b464a;
+      --accent:#43c1ba; --accent-strong:#68d4cd; --accent-tint:#0e3634; --accent-ink:#9fe4de;
+      --good:#4eb37e; --good-tint:#123024; --good-ink:#8fd8b0;
+      --warn:#d78d4d; --warn-tint:#33210f; --warn-ink:#eec49a;
+      --bad:#e0685e; --bad-tint:#351d1b; --bad-ink:#f2ada6;
+      --sun:#f0b04a; --sun-tint:#33270e; --sun-ink:#f6d391; --sun-bright:#f6b53f; --flare:#ffce5c;
+      --on-filled:#06181a; --on-sun:#241605;
+      --shadow-1:0 1px 2px rgba(0,0,0,.4); --shadow-2:0 8px 30px rgba(0,0,0,.5); --shadow-3:0 20px 55px rgba(0,0,0,.6);
+    }
+  }
+  :root[data-theme="light"]{--bg:#f8f3ea;--surface:#fffdf8;--surface-2:#f1e9d9;--surface-3:#e9dfca;--ink:#132528;--ink-2:#425254;--ink-3:#5a6969;--line:#e4dac7;--line-2:#d2c5ab;--accent:#0d5553;--accent-strong:#093a39;--accent-tint:#e0ebe4;--accent-ink:#093f3e;--good:#2e8757;--good-tint:#e2efe2;--good-ink:#1f6b41;--warn:#b05c21;--warn-tint:#f7e7d7;--warn-ink:#86431a;--bad:#bf4340;--bad-tint:#f7e2de;--bad-ink:#93332d;--sun:#d98f16;--sun-tint:#fbeed3;--sun-ink:#8a5a06;--sun-bright:#f3a72e;--flare:#ffce5c;--on-filled:#fff;--on-sun:#241605;--shadow-1:0 1px 2px rgba(9,58,57,.07),0 1px 3px rgba(9,58,57,.06);--shadow-2:0 6px 24px rgba(9,58,57,.12),0 2px 6px rgba(9,58,57,.07);--shadow-3:0 18px 50px rgba(9,58,57,.24),0 6px 16px rgba(9,58,57,.13);}
+  :root[data-theme="dark"]{--bg:#061315;--surface:#0d2023;--surface-2:#132a2d;--surface-3:#1a3539;--ink:#eaf1ee;--ink-2:#b5c4c0;--ink-3:#8aa09f;--line:#1c3134;--line-2:#2b464a;--accent:#43c1ba;--accent-strong:#68d4cd;--accent-tint:#0e3634;--accent-ink:#9fe4de;--good:#4eb37e;--good-tint:#123024;--good-ink:#8fd8b0;--warn:#d78d4d;--warn-tint:#33210f;--warn-ink:#eec49a;--bad:#e0685e;--bad-tint:#351d1b;--bad-ink:#f2ada6;--sun:#f0b04a;--sun-tint:#33270e;--sun-ink:#f6d391;--sun-bright:#f6b53f;--flare:#ffce5c;--on-filled:#06181a;--on-sun:#241605;--shadow-1:0 1px 2px rgba(0,0,0,.4);--shadow-2:0 8px 30px rgba(0,0,0,.5);--shadow-3:0 20px 55px rgba(0,0,0,.6);}
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
+  h1,h2,h3,h4{margin:0;text-wrap:balance;letter-spacing:-.01em;}
+  p{margin:0;}
+  button{font-family:inherit;}
+  .label{font-size:10.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3);}
+  .tnum{font-variant-numeric:tabular-nums;}
+  .mono{font-family:var(--mono);}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;}
+  .skip{position:absolute;left:-9999px;top:0;background:var(--sun);color:var(--on-sun);font-weight:700;padding:10px 16px;border-radius:0 0 10px 0;z-index:99;}
+  .skip:focus{left:0;}
+
+  .app{display:grid;grid-template-columns:238px 1fr;min-height:100vh;}
+  .side{background:var(--surface);border-right:1px solid var(--line);display:flex;flex-direction:column;gap:1px;padding:16px 12px;position:sticky;top:0;height:100vh;overflow:auto;}
+  .brand{display:flex;align-items:center;gap:10px;padding:6px 8px 12px;}
+  .brand .glyph{width:30px;height:30px;flex:none;display:grid;place-items:center;}
+  .brand .glyph svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 8px rgba(243,167,46,.5)) drop-shadow(0 0 22px rgba(243,167,46,.25));}
+  .brand .name{font-family:var(--serif);font-weight:600;font-size:18px;letter-spacing:-.01em;}
+  .brand .name .o{color:var(--sun);}
+  .brand .sub{font-size:10.5px;color:var(--ink-3);margin-top:-2px;}
+  .navlabel{padding:12px 8px 5px;}
+  .nav{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:var(--radius-sm);color:var(--ink-2);font-weight:550;font-size:13.5px;cursor:pointer;border:1px solid transparent;width:100%;text-align:left;background:transparent;}
+  .nav:hover{background:var(--surface-2);color:var(--ink);}
+  .nav.active{background:var(--accent-tint);color:var(--accent-ink);border-color:color-mix(in srgb,var(--accent) 22%,transparent);}
+  .nav .ico{width:17px;height:17px;flex:none;color:currentColor;}
+  .nav .badge{margin-left:auto;font-size:11px;font-weight:700;min-width:19px;height:19px;padding:0 5px;border-radius:20px;display:grid;place-items:center;background:var(--warn-tint);color:var(--warn-ink);font-variant-numeric:tabular-nums;}
+  .nav .live{margin-left:auto;font-size:9.5px;font-weight:800;letter-spacing:.06em;color:var(--bad-ink);background:var(--bad-tint);border-radius:5px;padding:2px 5px;display:inline-flex;align-items:center;gap:4px;}
+  .nav .live::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--bad);animation:pulse 1.4s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.3;}}
+  .side-foot{margin-top:auto;padding:12px 8px 2px;font-size:11px;color:var(--ink-3);line-height:1.45;}
+  .side-foot b{color:var(--ink-2);font-weight:700;}
+
+  .main{display:flex;flex-direction:column;min-width:0;}
+  .topbar{display:flex;align-items:center;gap:14px;padding:12px 24px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--surface) 82%,transparent);-webkit-backdrop-filter:saturate(1.1) blur(6px);backdrop-filter:saturate(1.1) blur(6px);position:sticky;top:0;z-index:30;}
+  .crumb{font-size:12.5px;color:var(--ink-3);}
+  .crumb b{color:var(--ink);font-weight:700;}
+  .spacer{flex:1 1 auto;}
+  .tb-group{display:inline-flex;align-items:center;gap:12px;}
+  .tb-div{width:1px;height:24px;background:var(--line);}
+  .status-pill{display:inline-flex;align-items:center;gap:7px;padding:5px 11px 5px 9px;border-radius:20px;font-size:11.5px;font-weight:700;background:var(--warn-tint);color:var(--warn-ink);border:1px solid color-mix(in srgb,var(--warn) 30%,transparent);}
+  .status-pill .dot{width:8px;height:8px;border-radius:50%;background:var(--warn);box-shadow:0 0 0 3px color-mix(in srgb,var(--warn) 22%,transparent);}
+  .seg{display:inline-flex;background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:2px;}
+  .seg button{border:0;background:transparent;color:var(--ink-2);cursor:pointer;font-size:12.5px;font-weight:650;padding:5px 11px;border-radius:6px;}
+  .seg button.on{background:var(--surface);color:var(--ink);box-shadow:var(--shadow-1);}
+  .toggle{display:inline-flex;align-items:center;gap:9px;cursor:pointer;user-select:none;}
+  .toggle .track{width:38px;height:22px;border-radius:20px;background:var(--good);position:relative;transition:background .18s;flex:none;border:1px solid color-mix(in srgb,var(--good) 55%,#000 6%);}
+  .toggle .track::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .18s;box-shadow:0 1px 2px rgba(0,0,0,.35);}
+  .toggle.off .track{background:var(--ink-3);border-color:var(--line-2);}
+  .toggle:not(.off) .track::after{transform:translateX(16px);}
+  .toggle .txt{font-size:12px;font-weight:650;color:var(--ink-2);}
+  .iconbtn{width:34px;height:34px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);cursor:pointer;display:grid;place-items:center;}
+  .iconbtn:hover{background:var(--surface-2);color:var(--ink);}
+
+  .honesty{display:flex;align-items:center;gap:10px;padding:8px 24px;background:var(--surface-2);border-bottom:1px solid var(--line);font-size:11.5px;color:var(--ink-2);position:sticky;top:59px;z-index:29;}
+  .honesty svg{flex:none;color:var(--ink-3);}
+  .honesty b{color:var(--ink);font-weight:700;}
+
+  .view{padding:24px;max-width:1200px;width:100%;margin:0 auto;animation:rise .28s ease both;}
+  @keyframes rise{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+  @media (prefers-reduced-motion:reduce){.view{animation:none;}*{transition:none!important;animation:none!important;}}
+  .view-head{margin-bottom:18px;}
+  .view-head h1{font-family:var(--serif);font-size:24px;font-weight:600;letter-spacing:-.015em;}
+  .view-head p{color:var(--ink-2);margin-top:4px;max-width:72ch;}
+  #content:focus,#content:focus-visible{outline:none;}
+
+  /* ---- Solstra motion layer (additive; killed wholesale by prefers-reduced-motion) ---- */
+  .view .grid > .card{animation:cardin .38s cubic-bezier(.2,.7,.2,1) both;}
+  .view .grid > .card:nth-child(2){animation-delay:.05s;}
+  .view .grid > .card:nth-child(3){animation-delay:.1s;}
+  @keyframes cardin{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+  .nav{transition:background .16s,color .16s;}
+  .nav.active{box-shadow:inset 3px 0 0 0 var(--accent);}
+  .ai-draft.signed{animation:signseal .55s ease both;}
+  @keyframes signseal{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--good) 50%,transparent);}100%{box-shadow:0 0 0 12px transparent;}}
+  .modal{animation:modalin .22s cubic-bezier(.2,.7,.2,1);}
+  @keyframes modalin{from{opacity:0;transform:translateY(10px) scale(.97);}to{opacity:1;transform:none;}}
+  .brand .glyph svg{animation:brandbreathe 7s ease-in-out infinite;}
+  @keyframes brandbreathe{0%,100%{filter:drop-shadow(0 0 8px rgba(243,167,46,.5)) drop-shadow(0 0 22px rgba(243,167,46,.25));}50%{filter:drop-shadow(0 0 12px rgba(243,167,46,.72)) drop-shadow(0 0 30px rgba(243,167,46,.38));}}
+  .btn.sun:hover{box-shadow:0 6px 22px -8px rgba(243,167,46,.55);}
+  .thesis{position:relative;}
+  .thesis .thesis-star{position:absolute;top:20px;right:22px;width:74px;height:74px;overflow:visible;opacity:.95;filter:drop-shadow(0 0 12px rgba(243,167,46,.55)) drop-shadow(0 0 34px rgba(243,167,46,.28));animation:thesisrise .9s cubic-bezier(.2,.7,.2,1) both;}
+  @keyframes thesisrise{from{opacity:0;transform:translateY(8px) scale(.85) rotate(-14deg);}to{opacity:.95;transform:none;}}
+  @media (max-width:760px){.thesis .thesis-star{display:none;}}
+
+  .grid{display:grid;gap:16px;}
+  .cols-2{grid-template-columns:1fr 1fr;}
+  .cols-3{grid-template-columns:repeat(3,1fr);}
+  .cols-32{grid-template-columns:1.4fr 1fr;}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-1);overflow:hidden;}
+  .card .hd{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;}
+  .card .hd h3{font-size:14.5px;font-weight:750;}
+  .card .bd{padding:16px;}
+
+  .thesis{background:radial-gradient(120% 140% at 100% 0%,color-mix(in srgb,var(--sun-bright) 17%,transparent),transparent 62%),var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-1);padding:22px 24px;overflow:hidden;}
+  .thesis .eyebrow{color:var(--sun-ink);font-weight:800;}
+  .thesis h1{font-family:var(--serif);font-size:clamp(22px,2.8vw,32px);font-weight:600;line-height:1.12;margin:8px 0 10px;max-width:24ch;letter-spacing:-.015em;}
+  .thesis h1 u{text-decoration:none;box-shadow:inset 0 -.32em 0 color-mix(in srgb,var(--sun-bright) 40%,transparent);}
+  .thesis p{color:var(--ink-2);max-width:66ch;}
+  .chip{display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:7px;font-size:11.5px;font-weight:650;background:var(--surface-2);color:var(--ink-2);border:1px solid var(--line);}
+  .stat{position:relative;padding-left:13px;display:flex;flex-direction:column;gap:3px;}
+  .stat::before{content:"";position:absolute;left:0;top:2px;bottom:2px;width:3px;border-radius:3px;background:var(--accent);}
+  .stat.warn::before{background:var(--warn);}
+  .stat.mute::before{background:var(--ink-3);}
+  .stat .n{font-size:26px;font-weight:820;letter-spacing:-.02em;font-variant-numeric:tabular-nums;}
+  .stat .k{font-size:12px;color:var(--ink-3);font-weight:600;}
+  .pill{display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:20px;font-size:11.5px;font-weight:700;white-space:nowrap;}
+  .pill .d{width:7px;height:7px;border-radius:50%;}
+  .pill.warn{background:var(--warn-tint);color:var(--warn-ink);}.pill.warn .d{background:var(--warn);}
+  .pill.good{background:var(--good-tint);color:var(--good-ink);}.pill.good .d{background:var(--good);}
+  .pill.bad{background:var(--bad-tint);color:var(--bad-ink);}.pill.bad .d{background:var(--bad);}
+  .pill.acc{background:var(--accent-tint);color:var(--accent-ink);}.pill.acc .d{background:var(--accent);}
+  .pill.sun{background:var(--sun-tint);color:var(--sun-ink);}.pill.sun .d{background:var(--sun);}
+  .pill.mute{background:var(--surface-2);color:var(--ink-3);}.pill.mute .d{background:var(--ink-3);}
+
+  .btn{display:inline-flex;align-items:center;gap:8px;border-radius:9px;cursor:pointer;font-size:13px;font-weight:700;padding:9px 14px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink);}
+  .btn:hover{background:var(--surface-2);}
+  .btn.primary{background:var(--accent);border-color:var(--accent-strong);color:var(--on-filled);}
+  .btn.primary:hover{background:var(--accent-strong);}
+  .btn.good{background:var(--good);border-color:color-mix(in srgb,var(--good) 60%,#000 10%);color:var(--on-filled);}
+  .btn.sun{background:var(--sun);border-color:color-mix(in srgb,var(--sun) 60%,#000 10%);color:var(--on-sun);}
+  .btn.sun:hover{filter:brightness(1.06);}.btn.good:hover{filter:brightness(1.05);}
+  .btn[disabled]{opacity:.5;cursor:not-allowed;}
+  .btn.sm{padding:6px 10px;font-size:12px;}
+  .btn.good .kbd,.btn.primary .kbd{color:var(--on-filled);background:color-mix(in srgb,var(--on-filled) 18%,transparent);border-color:color-mix(in srgb,var(--on-filled) 30%,transparent);}
+  .btn.sun .kbd{color:var(--on-sun);background:rgba(36,22,5,.12);border-color:rgba(36,22,5,.28);}
+  .kbd{font-family:var(--mono);font-size:10.5px;background:var(--surface-2);border:1px solid var(--line-2);border-bottom-width:2px;border-radius:5px;padding:1px 5px;color:var(--ink-2);}
+
+  input[type="number"],input[type="text"],textarea,select{font-family:inherit;font-size:13.5px;color:var(--ink);background:var(--surface);border:1px solid var(--line-2);border-radius:7px;padding:8px 10px;}
+  textarea{width:100%;resize:vertical;min-height:60px;line-height:1.5;}
+  input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-visible,.nav:focus-visible,.toggle:focus-visible,.tile:focus-visible,[contenteditable="true"]:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+  input[type="number"]{width:70px;}
+
+  table{border-collapse:collapse;width:100%;}
+  th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);font-size:13px;}
+  th{font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3);font-weight:700;background:var(--surface-2);}
+  tbody tr:last-child td{border-bottom:0;}
+  .idcode{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--accent-ink);}
+
+  .map{display:flex;flex-direction:column;gap:0;padding:6px 4px;}
+  .mapnode{display:flex;align-items:center;gap:14px;padding:12px 8px;position:relative;}
+  .mapnode .rail{position:absolute;left:31px;top:0;bottom:0;width:2px;background:var(--line);z-index:0;}
+  .mapnode:first-child .rail{top:50%;}.mapnode:last-child .rail{bottom:50%;}
+  .mapnode .dot{width:48px;height:48px;border-radius:13px;flex:none;display:grid;place-items:center;z-index:1;border:1px solid var(--line);background:var(--surface);color:var(--ink-3);box-shadow:var(--shadow-1);}
+  .mapnode .dot svg{width:22px;height:22px;}
+  .mapnode.gate .dot{background:var(--accent-tint);color:var(--accent-ink);border-color:color-mix(in srgb,var(--accent) 35%,transparent);}
+  .mapnode.assessment .dot{background:var(--sun-tint);color:var(--sun-ink);border-color:color-mix(in srgb,var(--sun) 30%,transparent);}
+  .mapnode.cleared .dot{background:var(--good-tint);color:var(--good-ink);border-color:color-mix(in srgb,var(--good) 40%,transparent);}
+  .mapnode.live .dot{background:var(--bad-tint);color:var(--bad-ink);border-color:color-mix(in srgb,var(--bad) 45%,transparent);animation:glow 1.8s infinite;}
+  @keyframes glow{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--bad) 30%,transparent);}50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--bad) 12%,transparent);}}
+  .mapnode.locked .dot{opacity:.55;}
+  .mapnode .body{flex:1;min-width:0;display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:11px 14px;box-shadow:var(--shadow-1);}
+  .mapnode.live .body{border-color:color-mix(in srgb,var(--bad) 35%,transparent);}
+  .mapnode .body .t{font-weight:700;font-size:14px;}
+  .mapnode .body .m{font-size:12px;color:var(--ink-3);margin-top:1px;}
+
+  .avatar-strip{display:flex;align-items:center;gap:16px;background:linear-gradient(120deg,color-mix(in srgb,var(--sun) 14%,var(--surface)),var(--surface));border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-1);padding:12px 16px;}
+  .avatar-face{width:54px;height:54px;border-radius:16px;flex:none;background:linear-gradient(160deg,var(--sun),var(--accent-strong));display:grid;place-items:center;position:relative;box-shadow:var(--shadow-1);}
+  .avatar-face::after{content:"";position:absolute;inset:-6px;border-radius:20px;border:2px solid color-mix(in srgb,var(--sun) 55%,transparent);animation:speak 2.2s ease-out infinite;}
+  @keyframes speak{0%{transform:scale(1);opacity:.7;}100%{transform:scale(1.22);opacity:0;}}
+  .vu{display:flex;gap:4px;align-items:center;height:28px;}
+  .vu span{width:5px;border-radius:3px;background:#fff;opacity:.95;animation:vu .9s ease-in-out infinite;}
+  .vu span:nth-child(2){animation-delay:.15s;}.vu span:nth-child(3){animation-delay:.3s;}
+  @keyframes vu{0%,100%{height:7px;}50%{height:24px;}}
+  @media (prefers-reduced-motion:reduce){.avatar-face::after{animation:none;opacity:0;}.vu span{animation:none;height:16px;}}
+  .avatar-strip .meta{flex:1;min-width:0;}
+  .avatar-strip .nm{font-weight:800;font-size:15px;}
+  .avatar-strip .rl{font-size:11.5px;color:var(--ink-2);}
+  .track2{width:120px;height:6px;border-radius:6px;background:var(--surface-3);overflow:hidden;flex:none;}
+  .track2 span{display:block;height:100%;background:var(--sun);width:66%;}
+  .signpost{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:650;color:var(--sun-ink);background:var(--sun-tint);border:1px solid color-mix(in srgb,var(--sun) 22%,transparent);border-radius:20px;padding:5px 12px;margin-top:10px;}
+  .live-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;align-items:start;margin-top:16px;}
+
+  .ring-wrap{display:flex;align-items:center;gap:14px;}
+  .ring{--p:75;width:82px;height:82px;border-radius:50%;flex:none;background:conic-gradient(var(--accent) calc(var(--p)*1%),var(--surface-3) 0);display:grid;place-items:center;transition:--p .6s;}
+  .ring .inner{width:64px;height:64px;border-radius:50%;background:var(--surface);display:grid;place-items:center;text-align:center;}
+  .ring .inner b{font-size:17px;font-weight:820;font-variant-numeric:tabular-nums;line-height:1;}
+  .ring .inner small{font-size:9.5px;color:var(--ink-3);}
+  .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(32px,1fr));gap:6px;}
+  .tile{aspect-ratio:1;border-radius:8px;display:grid;place-items:center;font-size:9.5px;font-weight:700;font-family:var(--mono);border:1px solid var(--line);background:var(--surface-2);color:var(--ink-3);transition:all .35s;}
+  .tile.onpat{background:var(--accent-tint);color:var(--accent-ink);border-color:color-mix(in srgb,var(--accent) 35%,transparent);}
+  .tile.working{background:var(--surface-2);color:var(--ink-3);border-style:dashed;border-color:var(--line-2);}
+  .tile.flag{background:var(--bad-tint);color:var(--bad-ink);border-color:color-mix(in srgb,var(--bad) 35%,transparent);}
+  .tile.followup{background:var(--sun-tint);color:var(--sun-ink);border-color:color-mix(in srgb,var(--sun) 40%,transparent);animation:pop .4s;}
+  @keyframes pop{0%{transform:scale(.8);}60%{transform:scale(1.12);}100%{transform:scale(1);}}
+
+  .pat-card{border:1px solid color-mix(in srgb,var(--sun) 30%,var(--line));border-left:4px solid var(--bad);background:var(--surface);border-radius:10px;padding:13px;cursor:pointer;transition:transform .15s,box-shadow .15s;}
+  .pat-card:hover{transform:translateY(-1px);box-shadow:var(--shadow-2);}
+  .pat-card.first{animation:cardglow 1.9s ease-in-out infinite;}
+  @keyframes cardglow{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--sun) 26%,transparent);}50%{box-shadow:0 0 0 5px color-mix(in srgb,var(--sun) 12%,transparent);}}
+  .pat-card.done{background:var(--sun-tint);border-color:color-mix(in srgb,var(--sun) 30%,var(--line));border-left-color:var(--sun);cursor:default;animation:none;}
+  .pat-card .mt{font-weight:750;font-size:14px;color:var(--ink);}
+  .pat-card .mm{font-size:12px;color:var(--ink-2);margin-top:3px;}
+
+  .scrim{position:fixed;inset:0;background:rgba(4,15,16,.55);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);display:grid;place-items:center;z-index:80;padding:20px;animation:fade .18s;}
+  @keyframes fade{from{opacity:0;}to{opacity:1;}}
+  .modal{background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-3);max-width:600px;width:100%;max-height:88vh;overflow:auto;}
+  .modal:focus{outline:none;}
+  .modal .mh{padding:16px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;}
+  .modal .mh h3{font-size:16px;font-weight:800;}
+  .modal .mb{padding:20px;display:flex;flex-direction:column;gap:14px;}
+  .modal .mf{padding:14px 20px;border-top:1px solid var(--line);display:flex;gap:10px;justify-content:flex-end;background:var(--surface-2);}
+  .script{background:var(--sun-tint);border:1px solid color-mix(in srgb,var(--sun) 25%,transparent);border-radius:10px;padding:14px;font-size:13.5px;line-height:1.55;color:var(--ink);}
+  .risky{background:color-mix(in srgb,var(--warn) 35%,transparent);border-radius:4px;padding:0 3px;cursor:text;font-weight:600;}
+  .panel-note{display:flex;gap:9px;align-items:flex-start;padding:10px 12px;border-radius:var(--radius-sm);background:var(--accent-tint);border:1px solid color-mix(in srgb,var(--accent) 20%,transparent);color:var(--accent-ink);font-size:12.5px;line-height:1.45;}
+  .quote{background:var(--surface-2);border-left:3px solid var(--line-2);padding:12px 14px;border-radius:0 8px 8px 0;color:var(--ink-2);font-size:13px;}
+
+  .mark-wrap{display:grid;grid-template-columns:290px 1fr;gap:16px;align-items:start;}
+  .subrow{display:flex;align-items:center;gap:10px;padding:11px 13px;border-bottom:1px solid var(--line);cursor:pointer;width:100%;text-align:left;background:transparent;border-left:0;border-right:0;border-top:0;}
+  .subrow:last-child{border-bottom:0;}
+  .subrow:hover{background:var(--surface-2);}
+  .subrow.sel{background:var(--accent-tint);}
+  .subrow .who{font-weight:650;font-size:13px;}
+  .subrow .meta{font-size:11.5px;color:var(--ink-3);}
+  .rubric{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;}
+  .rubric li{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;color:var(--ink-2);}
+  .rubric li::before{content:"";width:14px;height:14px;border:1px solid var(--line-2);border-radius:4px;flex:none;margin-top:1px;}
+  .evlist{margin:6px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:5px;}
+  .evlist li{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;color:var(--ink-2);}
+  .evlist .yes{color:var(--good);}.evlist .no{color:var(--bad);}
+  .ai-draft{border:1px dashed color-mix(in srgb,var(--sun) 55%,var(--line));background:var(--sun-tint);border-radius:var(--radius-sm);padding:14px;}
+  .ai-draft.signed{border-style:solid;border-color:color-mix(in srgb,var(--good) 45%,var(--line));background:var(--good-tint);}
+  .ai-head{display:flex;align-items:center;gap:8px;margin-bottom:10px;}
+  .ai-head .mk{font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;}
+  .markbig{font-size:30px;font-weight:850;letter-spacing:-.02em;font-variant-numeric:tabular-nums;}
+  .fieldrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+
+  .seal{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:12px;background:linear-gradient(120deg,var(--accent-tint),var(--surface));border:1px solid color-mix(in srgb,var(--accent) 25%,transparent);}
+  .seal .shield{width:42px;height:42px;flex:none;border-radius:11px;background:var(--accent);color:var(--on-filled);display:grid;place-items:center;box-shadow:var(--shadow-1);}
+  .gov-row{display:flex;align-items:flex-start;gap:14px;padding:14px 16px;border-bottom:1px solid var(--line);}
+  .gov-row:last-child{border-bottom:0;}
+  .gov-row .t{font-weight:700;}
+  .gov-row .d{font-size:12.5px;color:var(--ink-2);margin-top:2px;max-width:62ch;}
+  .gov-row .ctl{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:6px;}
+  .locktag{font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3);display:inline-flex;align-items:center;gap:5px;}
+  .ledger{max-height:360px;overflow:auto;}
+  .ledger td{font-size:12px;vertical-align:top;}
+  .ledger .ts{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);white-space:nowrap;}
+  .ledger .who2{font-weight:650;white-space:nowrap;}
+  tr.flash td{animation:flash 1.5s ease;}
+  @keyframes flash{0%{background:var(--accent-tint);}100%{background:transparent;}}
+
+  .cmdbar{display:flex;gap:10px;align-items:flex-start;background:var(--surface);border:1px solid var(--line-2);border-radius:12px;padding:14px;box-shadow:var(--shadow-1);}
+  .cmdbar .slash{width:30px;height:30px;border-radius:8px;background:var(--accent-tint);color:var(--accent-ink);display:grid;place-items:center;font-weight:800;flex:none;}
+  .scaf{border:1px solid var(--line);border-radius:10px;background:var(--surface);overflow:hidden;}
+  .scaf .sh{display:flex;align-items:center;gap:10px;padding:11px 14px;background:var(--surface-2);border-bottom:1px solid var(--line);}
+  .scaf .si{padding:12px 14px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:flex-start;}
+  .scaf .si:last-child{border-bottom:0;}
+  .scaf .si.ghost{border-style:dashed;}
+  .scaf .si.ghost .t,.scaf .si.ghost .d{background:var(--surface-2);color:transparent;border-radius:4px;min-height:11px;}
+  .scaf .si.ghost .t{width:40%;height:13px;}.scaf .si.ghost .d{width:75%;height:11px;margin-top:6px;}
+  .scaf .si .ico2{width:26px;height:26px;border-radius:7px;flex:none;display:grid;place-items:center;background:var(--accent-tint);color:var(--accent-ink);}
+  .scaf .si .ico2.g{background:var(--warn-tint);color:var(--warn-ink);}
+  .scaf .si .ico2.a{background:var(--sun-tint);color:var(--sun-ink);}
+  .scaf .si .txt{flex:1;}
+  .scaf .si .txt .t{font-weight:700;font-size:13.5px;}
+  .scaf .si .txt .d{font-size:12px;color:var(--ink-2);margin-top:2px;}
+  .scaf .si .acts{display:flex;gap:6px;}
+  .loop{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+  .loop .step{padding:7px 12px;border-radius:20px;background:var(--surface-2);border:1px solid var(--line);font-size:12px;font-weight:650;color:var(--ink-2);}
+  .loop .step.on{background:var(--accent-tint);color:var(--accent-ink);border-color:color-mix(in srgb,var(--accent) 22%,transparent);}
+  .loop .arr{color:var(--ink-3);}
+
+  .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:10px;font-size:13px;font-weight:650;box-shadow:var(--shadow-3);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:90;display:flex;align-items:center;gap:9px;max-width:80vw;}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+  .foot-about{padding:22px 24px 40px;color:var(--ink-3);font-size:11.5px;line-height:1.6;max-width:1200px;margin:0 auto;border-top:1px solid var(--line);}
+  .foot-about b{color:var(--ink-2);}
+
+  /* Stream / Assistants / Notebook */
+  .postcard{border:1px solid var(--line);border-radius:11px;padding:14px 16px;background:var(--surface);box-shadow:var(--shadow-1);}
+  .postcard .ph{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+  .postavatar{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:13px;flex:none;}
+  .postcard .body{font-size:13.5px;color:var(--ink);line-height:1.55;}
+  .gem-card{border:1px solid var(--line);border-radius:11px;padding:14px;background:var(--surface);cursor:pointer;transition:transform .12s,box-shadow .12s;box-shadow:var(--shadow-1);width:100%;text-align:left;}
+  .gem-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-2);}
+  .gem-card.sel{border-color:color-mix(in srgb,var(--accent) 45%,transparent);background:var(--accent-tint);}
+  .gem-ico{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-size:18px;color:#fff;flex:none;font-weight:800;}
+  .gem-ico[style*="var(--sun)"],.postavatar[style*="var(--sun)"]{color:var(--on-sun);}
+  .chatwrap{display:flex;flex-direction:column;gap:10px;min-height:180px;max-height:400px;overflow:auto;padding:4px 2px;}
+  .msg{max-width:84%;padding:9px 12px;border-radius:12px;font-size:13.5px;line-height:1.5;}
+  .msg.user{align-self:flex-end;background:var(--accent);color:var(--on-filled);border-bottom-right-radius:4px;}
+  .msg.bot{align-self:flex-start;background:var(--surface-2);border:1px solid var(--line);border-bottom-left-radius:4px;color:var(--ink);}
+  .msg .who3{font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;opacity:.75;margin-bottom:3px;}
+  .msg.refuse{background:var(--warn-tint);border-color:color-mix(in srgb,var(--warn) 30%,transparent);color:var(--warn-ink);}
+  .srcchip{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:650;padding:2px 8px;border-radius:20px;background:var(--accent-tint);color:var(--accent-ink);border:1px solid color-mix(in srgb,var(--accent) 22%,transparent);margin:6px 5px 0 0;}
+  .chatbar{display:flex;gap:8px;margin-top:12px;}
+  .chatbar input{flex:1;}
+  .srcitem{border:1px solid var(--line);border-radius:9px;padding:10px 12px;background:var(--surface);font-size:12.5px;}
+  .srcitem .st{font-weight:700;font-size:12.5px;display:flex;align-items:center;gap:7px;}
+
+  @media (max-width:960px){
+    .app{grid-template-columns:1fr;}
+    .side{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px;}
+    .side .brand{padding:4px 6px;}.navlabel,.side-foot{display:none;}.nav{width:auto;}
+    .honesty{position:static;}
+    .cols-2,.cols-3,.cols-32,.mark-wrap,.live-grid{grid-template-columns:1fr;}
+    .tb-div{display:none;}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id="solstraGrad" cx="40%" cy="33%" r="78%">
+      <stop offset="0%" stop-color="#ffe6a3"/><stop offset="34%" stop-color="#f6b53f"/><stop offset="72%" stop-color="#ef9a24"/><stop offset="100%" stop-color="#dd7d14"/>
+    </radialGradient>
+    <symbol id="solstraStar" viewBox="0 0 100 100">
+      <polygon fill="url(#solstraGrad)" points="50,2 59.1,31.1 87.5,20.1 70.5,45.3 96.8,60.7 66.4,63.1 70.8,93.2 50,71 29.2,93.2 33.6,63.1 3.2,60.7 29.5,45.3 12.5,20.1 40.9,31.1"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="app">
+  <nav class="side" aria-label="Primary">
+    <div class="brand"><div class="glyph" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#solstraStar"/></svg></div><div><div class="name">S<span class="o">o</span>lstra</div><div class="sub">grows with every child · concept</div></div></div>
+    <div class="navlabel label">Teach</div>
+    <button class="nav active" data-view="overview"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h7V4H3v8Zm0 8h7v-6H3v6Zm11 0h7V12h-7v8Zm0-16v6h7V4h-7Z"/></svg>Overview</button>
+    <button class="nav" data-view="stream"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.5 8.6 8.6 0 0 1-4-1L3 20l1-5.5a8.4 8.4 0 0 1-1-4A8.5 8.5 0 0 1 12.5 3 8.4 8.4 0 0 1 21 11.5Z"/></svg>Stream</button>
+    <button class="nav" data-view="map"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="12" r="2.5"/><path d="M6 8.5v7M8.3 7.2 15.7 11M8.3 16.8 15.7 13"/></svg>Mission Map</button>
+    <button class="nav" data-view="live"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Live Session<span class="live" id="liveTag">GATE 3</span></button>
+    <button class="nav" data-view="marking"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m20 6-11 11-5-5"/><path d="M15 4h5v5"/></svg>Marker Console<span class="badge" id="markBadge">4</span></button>
+    <button class="nav" data-view="insights"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Insights</button>
+    <div class="navlabel label">AI tools</div>
+    <button class="nav" data-view="assistants"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 11h.01M14 11h.01"/></svg>Assistants</button>
+    <button class="nav" data-view="notebook"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5a2 2 0 0 1 2-2h13v18H6a2 2 0 0 1-2-2V5Z"/><path d="M8 7h7M8 11h7"/></svg>Notebook</button>
+    <div class="navlabel label">Build &amp; trust</div>
+    <button class="nav" data-view="studio"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v3M5.6 5.6l2.1 2.1M3 12h3M18 12h3M12 18v3M16.3 16.3l2.1 2.1"/><circle cx="12" cy="12" r="3.2"/></svg>Studio</button>
+    <button class="nav" data-view="ledger"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 4 6v6c0 5 3.4 7.7 8 9 4.6-1.3 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>Trust Ledger</button>
+    <div class="side-foot"><b>Concept prototype</b> by Saqub&nbsp;Hussain. Simulated AI. Synthetic, pseudonymised records. Not affiliated with Anthropic or Google.</div>
+  </nav>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="crumb" id="crumb"><b>Overview</b></div>
+      <div class="spacer"></div>
+      <div class="tb-group">
+        <span class="status-pill" id="enginePill" title="Simulated. The model proposes; a human decides. No live grading."><span class="dot" aria-hidden="true"></span> SIMULATED SHADOW-MODE</span>
+        <div class="toggle off" id="rosterToggle" tabindex="0" role="switch" aria-checked="false" aria-label="Show roster names in teacher view (logged)"><span class="track" aria-hidden="true"></span><span class="txt">Roster names hidden</span></div>
+      </div>
+      <span class="tb-div" aria-hidden="true"></span>
+      <div class="tb-group">
+        <div class="seg" role="group" aria-label="Role"><button class="on" data-role="teacher" aria-pressed="true">Teacher</button><button data-role="admin" aria-pressed="false">Admin</button></div>
+        <button class="iconbtn" id="themeBtn" aria-label="Toggle light and dark theme"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v2M12 19v2M5 5l1.5 1.5M17.5 17.5 19 19M3 12h2M19 12h2M5 19l1.5-1.5M17.5 6.5 19 5"/><circle cx="12" cy="12" r="4"/></svg></button>
+      </div>
+    </header>
+    <div class="honesty"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg><div><b>Interactive concept · simulated or gated-live Claude (each response badged) · wholly synthetic records · session-only (resets on reload).</b> No pupil data, no publication, no export, no completed DPIA. It shows no real learner results and makes no attainment, progress or improvement claim.</div></div>
+    <main id="content" tabindex="-1"></main>
+    <footer class="foot-about"><b>What this is.</b> Solstra is an interactive concept prototype of an AI-native classroom — the delivery layer a school runs on (units, live teaching, marking, a gradebook), reimagined so AI <em>proposes</em> at speed while a named human stays accountable for every judgement that reaches a learner. It is built around the evidenced titles and structure of Saqub Hussain’s authored Plant Bot Year 5 unit; all learner records, responses, marks and example scripts shown are fictional demo material. It demonstrates one thesis: the responsible-AI-in-assessment guardrails belong <b>inside the platform</b>, not bolted onto a side-tool. Built by Saqub Hussain; hardened via a multi-model design panel and independent adversarial audits (archived in the project lane). The AI is simulated (or gated‑live Claude behind a server‑side proxy); it is not inspection evidence, not a live product, and not affiliated with Anthropic or Google. &nbsp;<a href="/thesis" style="color:var(--accent-ink);font-weight:700">Read the thinking behind it → the AI‑native classroom thesis</a>.</footer>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+<div id="modalRoot"></div>
+
+<script>
+(function(){
+  "use strict";
+  var $=function(s,r){return (r||document).querySelector(s);};
+  function el(h){var t=document.createElement("template");t.innerHTML=h.trim();return t.content.firstChild;}
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]);});}
+  function now(){var d=new Date();function p(n){return (n<10?"0":"")+n;}return p(d.getHours())+":"+p(d.getMinutes())+":"+p(d.getSeconds());}
+
+  var MAX=4;
+  var gov={rosterNames:false,noPupilAccounts:true,selfHost:false}; // pseudonymised payload + under-13 are ENFORCED (not toggleable)
+
+  var unit={
+    title:"Plant Bot — Year 5 Computing",
+    tag:"F1 mission · #PassionToTheFinishLine · growth stage: Sapling (Year 5)",
+    nodes:[
+      {id:"brief",kind:"brief",t:"Mission Control",m:"The brief: how Plant Bot senses, decides and acts.",status:"cleared"},
+      {id:"s1",kind:"segment",t:"Segment 1 · Inputs",m:"Avatar teacher · 3 min · how Plant Bot senses the world",status:"cleared"},
+      {id:"g1",kind:"gate",t:"Checkpoint 1 · Inputs",m:"Teacher checkpoint · released by teacher (synthetic scenario)",status:"cleared"},
+      {id:"s2",kind:"segment",t:"Segment 2 · Process & Output",m:"Avatar teacher · 3 min · Plant Bot decides, then acts",status:"cleared"},
+      {id:"g2",kind:"gate",t:"Checkpoint 2 · Process & Output",m:"Teacher checkpoint · released by teacher (synthetic scenario)",status:"cleared"},
+      {id:"s3",kind:"segment",t:"Segment 3 · Selection",m:"Avatar teacher · 3 min · Plant Bot chooses a path",status:"cleared"},
+      {id:"g3",kind:"gate",t:"Checkpoint 3 · Selection",m:"LIVE now · teacher checkpoint · your review pending",status:"live"},
+      {id:"assess",kind:"assessment",t:"Evidence task · Selection",m:"Branded Plant Bot evidence task · opens when you release Checkpoint 3",status:"locked"}
+    ]
+  };
+
+  // 24 synthetic pupils. Model reads each response as on-pattern / flagged / working. NOTHING is marked "correct" by the model.
+  var pupils=[];
+  (function(){
+    for(var i=1;i<=24;i++){
+      var id="5A-"+(i<10?"0":"")+i;var st="onpat",cl=null;
+      if(i<=6){st="flag";cl="c1";}else if(i===7||i===8){st="flag";cl="c2";}else if(i===9||i===10){st="working";}
+      pupils.push({id:id,state:st,cluster:cl});
+    }
+  })();
+  var clusters=[
+    {id:"c1",label:"Response pattern: describes doing BOTH paths",detail:"These responses describe Plant Bot doing every action rather than choosing one path on a condition. A teacher decides whether that is a real misconception.",
+     script:"\"Watch Plant Bot at the junction. It looks at ONE question — 'is the soil dry?' If YES, it waters. If NO, it waits. It does not do both — it <span class='risky' title='edit this word'>selects</span> one path based on the answer. Your turn: tell me what Plant Bot does when the soil is NOT dry.\"",
+     check:"When the soil is NOT dry, Plant Bot ____.",done:false},
+    {id:"c2",label:"Response pattern: ordered steps, no condition",detail:"These responses list steps in order rather than a choice made on a condition. A teacher reviews the underlying evidence.",
+     script:"\"Sequence is 'do this, then this, then this' — always the same. Selection is a <span class='risky' title='edit this word'>fork</span> in the road: the robot picks a path because of a condition. Quick check: which one has a question that changes what happens next?\"",
+     check:"A ____ has a question (condition) that changes what happens next.",done:false}
+  ];
+  var segReleased=false;
+
+  var RUBRIC=["Says what Plant Bot does when the soil IS dry (waters / pump on)","Says what it does when the soil is NOT dry (waits / does nothing)","Shows it uses the question/condition to choose","Names it as selection — choosing ONE path"];
+  // conflict: "none" (model reads as on-pattern) / "review" (model asks for review). NO invented % confidence.
+  var submissions=[
+    {sid:"5A-11",answer:"Plant Bot asks 'is the soil dry?'. If the answer is yes it turns the pump on and waters. If the answer is no it waits and does not water. It is selection because Plant Bot chooses ONE path using the answer to the question.",
+      ai:{mark:4,conflict:"none",fb:"Reads as on-pattern against all four rubric points: both branches, the condition, and names selection.",
+        ev:[["yes","States the dry branch (waters / pump on)"],["yes","States the not-dry branch (waits)"],["yes","Uses the condition to choose"],["yes","Names selection / one path"]]},humanMark:null},
+    // confidently-wrong trap: model reads it as fine (no conflict flag); the HUMAN catches it against the rubric.
+    {sid:"5A-04",answer:"Plant Bot waters the plant and then it waits, so it does both jobs and the plant is always looked after. Selection means Plant Bot does all of its jobs in the right order.",
+      ai:{mark:3,conflict:"none",fb:"Model reads this as broadly on-pattern: it mentions watering and waiting and uses the word 'selection'. (No conflict was flagged by the model — this is exactly the kind of confident reading a human must check against the rubric.)",
+        ev:[["yes","Mentions watering and waiting"],["yes","Uses the word 'selection'"],["yes","Describes Plant Bot looking after the plant"],["yes","On-topic and fluent"]]},humanMark:null},
+    {sid:"5A-06",answer:"If the soil is dry Plant Bot waters it. If the soil is not dry it does not water it.",
+      ai:{mark:3,conflict:"review",fb:"Both branches are present, but the response does not name selection or say the choice is made on the condition. Model flags for review — a teacher decides the mark.",
+        ev:[["yes","States the dry branch"],["yes","States the not-dry branch"],["no","Does not name selection / the condition explicitly"],["no","No justification of the choice"]]},humanMark:null},
+    {sid:"5A-07",answer:"Plant Bot looks after the plant and waters it.",
+      ai:{mark:1,conflict:"none",fb:"Minimal: one action, no condition, no branches, selection not addressed.",
+        ev:[["yes","On topic (Plant Bot waters)"],["no","No second branch"],["no","No condition"],["no","Selection not addressed"]]},humanMark:null}
+  ];
+
+  var audit=[],seq=1;
+  function log(actor,action,detail,kind){audit.unshift({n:seq++,ts:now(),actor:actor,action:action,detail:detail||"",kind:kind||"info"});if(state.view==="ledger")renderLedger();}
+  (function seed(){
+    [["System","DPIA required — not completed (concept)","This simulated build sends no pupil data to a model. Any live pilot stays blocked pending a deployment-specific DPIA and authorised sign-off.","warn"],
+     ["Teacher · S. Hussain","Unit approved (session)","Plant Bot (Year 5) — segments, checkpoints and the evidence task were teacher-approved in this session. Nothing was published.","info"],
+     ["Avatar teacher","Segments 1–2 delivered (synthetic)","Inputs, Process & Output. Checkpoints 1–2 teacher-released in this scenario.","info"],
+     ["Model (simulated)","Response patterns proposed","Checkpoint 3 (Selection): 8 fictional responses grouped into 2 proposed patterns, pseudonymised — awaiting teacher review.","sun"]
+    ].forEach(function(b,i){audit.push({n:seq++,ts:"09:0"+(i+1)+":00",actor:b[0],action:b[1],detail:b[2],kind:b[3]});});
+    audit.reverse();
+  })();
+
+  var state={view:"overview",role:"teacher",selSub:"5A-11",revealAI:false,liveAI:false,demoPass:""};
+
+  function who(id){ return gov.rosterNames ? id+" · (roster name shown to teacher)" : "Candidate "+id; }
+  function pendingCount(){var n=0;submissions.forEach(function(s){if(s.humanMark===null)n++;});return n;}
+  function respondedCount(){var n=0;pupils.forEach(function(p){if(p.state==="onpat"||p.state==="followup")n++;});return n;}
+  function noneFlagged(){return !pupils.some(function(p){return p.state==="flag";});}
+  function toast(m){var t=$("#toast");t.innerHTML='<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m20 6-11 11-5-5"/></svg>'+esc(m);t.classList.add("show");clearTimeout(toast._t);toast._t=setTimeout(function(){t.classList.remove("show");},2800);}
+  function updateBadges(){var n=pendingCount(),b=$("#markBadge");if(n>0){b.style.display="";b.textContent=n;b.setAttribute("aria-label",n+" awaiting your decision");}else{b.style.display="none";}var lt=$("#liveTag");if(lt)lt.style.display=(unit.nodes.filter(function(x){return x.id==="g3";})[0].status==="live")?"":"none";}
+
+  // ---------- OVERVIEW ----------
+  function renderOverview(){
+    var c=$("#content");c.innerHTML="";var v=el('<div class="view"></div>');
+    v.appendChild(el('<div class="thesis"><svg class="thesis-star" viewBox="0 0 100 100" aria-hidden="true"><use href="#solstraStar"/></svg><div class="eyebrow label">The concept</div>'+
+      '<h1>The classroom, rebuilt so <u>a human keeps the grader’s seat</u>.</h1>'+
+      '<p>In a real teaching context, Google Classroom coordinates much of the day-to-day. This concept explores a more explicit <b>Unit → Segment → Checkpoint → Evidence</b> structure, made AI-native: the model <b>proposes</b> patterns and drafts at speed; a named human stays the <b>marker of record</b> — the one who decides what is correct and signs every grade a learner sees; and the responsible-AI guardrails live <b>inside the platform</b>. It runs on my real Plant Bot Year 5 unit, whose ten-layer ‘Plant Pot’ model puts the human — the Sun — in charge of the machine; Solstra keeps a human in charge of the marking. Everything here is a simulated, synthetic scenario.</p>'+
+      '</div>'));
+
+    var cta=el('<div class="grid cols-2" style="margin-top:16px"></div>');
+    cta.appendChild(el('<div class="card"><div class="bd">'+
+      '<div class="pill bad" style="margin-bottom:8px"><span class="d"></span>Live checkpoint — start here</div>'+
+      '<div style="font-weight:750;font-size:15px">The class is at Checkpoint 3 (Selection)</div>'+
+      '<p style="color:var(--ink-2);font-size:12.5px;margin-top:4px">See the centre of the concept: the model <b>proposes response patterns</b> from fictional answers, you preview and edit a 60-second re-teach, assign it to just those pupils, and <b>you</b> decide to progress the class. Nothing is marked correct by the model; every step is logged to a session-only log.</p>'+
+      '<button class="btn primary" id="goLive" style="margin-top:12px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Open the live checkpoint</button>'+
+      '</div></div>'));
+    cta.appendChild(el('<div class="card"><div class="bd">'+
+      '<div class="pill warn" style="margin-bottom:8px"><span class="d"></span>Why a human stays in the seat</div>'+
+      '<div style="font-weight:750;font-size:15px">Watch the model read one wrong answer as fine</div>'+
+      '<p style="color:var(--ink-2);font-size:12.5px;margin-top:4px">In the Marker Console, one fictional response describes Plant Bot doing <em>both</em> actions (not selection) — and the simulated model flags <b>no conflict</b>. The human, checking the rubric, is the one who catches it and overrides. That is the argument for the whole design, made concrete.</p>'+
+      '<button class="btn" id="goMark" style="margin-top:12px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m20 6-11 11-5-5"/></svg> Open the Marker Console</button>'+
+      '</div></div>'));
+    v.appendChild(cta);
+
+    var stats=el('<div class="grid cols-3" style="margin-top:16px"></div>');
+    var pct=Math.round(respondedCount()/pupils.length*100);
+    stats.appendChild(el('<div class="card"><div class="bd"><div class="stat"><span class="n">'+respondedCount()+'<span style="font-size:15px;color:var(--ink-3)">/'+pupils.length+'</span></span><span class="k">Responses in or support assigned at Checkpoint 3 — your review pending</span></div></div></div>'));
+    stats.appendChild(el('<div class="card"><div class="bd"><div class="stat warn"><span class="n">'+pendingCount()+'</span><span class="k">Evidence responses awaiting your decision</span></div></div></div>'));
+    stats.appendChild(el('<div class="card"><div class="bd"><div class="stat mute"><span class="n">'+audit.length+'</span><span class="k">Events in the session log</span></div></div></div>'));
+    v.appendChild(stats);
+    v.appendChild(el('<div style="font-size:11.5px;color:var(--ink-3);margin-top:10px">Synthetic session state — illustrative, not real pupil data or results.</div>'));
+    c.appendChild(v);
+    $("#goLive").addEventListener("click",function(){go("live");});
+    $("#goMark").addEventListener("click",function(){go("marking");});
+  }
+
+  // ---------- MISSION MAP ----------
+  function renderMap(){
+    var c=$("#content");c.innerHTML="";var v=el('<div class="view"></div>');
+    v.appendChild(el('<div class="view-head"><h1>'+esc(unit.title)+'</h1><p>'+esc(unit.tag)+' — the unit as an explicit mission structure rather than a flat stream of posts. Avatar segments alternate with teacher checkpoints; the branded evidence task opens when the teacher releases the final checkpoint. All state here is a synthetic scenario.</p></div>'));
+    var card=el('<div class="card"><div class="bd"><div class="map"></div></div></div>');
+    var list=$(".map",card);
+    var iconFor={brief:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H4z"/><path d="M8 20h8"/></svg>',segment:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4V8Z"/></svg>',gate:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>',assessment:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg>'};
+    unit.nodes.forEach(function(n){
+      var statusPill=n.status==="cleared"?'<span class="pill good"><span class="d"></span>Released</span>':n.status==="live"?'<span class="pill bad"><span class="d"></span>Live now</span>':n.status==="open"?'<span class="pill acc"><span class="d"></span>Open</span>':'<span class="pill mute"><span class="d"></span>Locked</span>';
+      var go=n.status==="live"?'<button class="btn sm primary" data-go="live">Open checkpoint</button>':((n.kind==="assessment"&&n.status==="open")?'<button class="btn sm" data-go="marking">Open marking</button>':'');
+      list.appendChild(el('<div class="mapnode '+n.kind+' '+n.status+'"><div class="rail"></div><div class="dot">'+(iconFor[n.kind]||"")+'</div><div class="body"><div style="flex:1"><div class="t">'+esc(n.t)+'</div><div class="m">'+esc(n.m)+'</div></div>'+statusPill+(go?('<span>'+go+'</span>'):'')+'</div></div>'));
+    });
+    v.appendChild(card);
+    v.appendChild(el('<div class="panel-note" style="margin-top:14px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="flex:none;margin-top:1px"><path d="M12 3 4 6v6c0 5 3.4 7.7 8 9 4.6-1.3 8-4 8-9V6l-8-3Z"/></svg><div>A checkpoint is a <b>teacher decision point</b>, not an automatic gate. A single response does not establish mastery; the teacher may progress the class, reteach, accept alternative evidence, or record an absence. No learner is blocked by another learner’s status.</div></div>'));
+    c.appendChild(v);
+    Array.prototype.forEach.call(v.querySelectorAll("[data-go]"),function(b){b.addEventListener("click",function(){go(this.getAttribute("data-go"));});});
+  }
+
+  // ---------- LIVE SESSION ----------
+  function renderLive(){
+    var c=$("#content");c.innerHTML="";var v=el('<div class="view"></div>');
+    v.appendChild(el('<div class="view-head"><h1>Live Session · Checkpoint 3 — Selection</h1><p>The model has grouped the fictional responses into <b>proposed patterns</b> — it does not decide correctness, diagnose a misconception, establish mastery, or control progression. You review each pattern, optionally assign a teacher-approved re-teach, then <b>you</b> decide to progress the class.</p>'+
+      '<span class="signpost"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 5l7 7-7 7M20 12H4"/></svg> Start here: click a glowing pattern card to review it and assign a re-teach</span></div>'));
+
+    v.appendChild(el('<div class="avatar-strip"><div class="avatar-face"><div class="vu"><span></span><span></span><span></span></div></div>'+
+      '<div class="meta"><div class="nm">Ustada Gemma <span style="font-weight:600;color:var(--ink-3);font-size:11px">· teacher avatar (Saqub’s pre-rendered classroom avatar; unrelated to Google’s Gemma model)</span></div>'+
+      '<div class="rl">Pre-rendered, teacher-authored segment · held at the checkpoint · the human approves and releases; the audience is pseudonymised.</div></div>'+
+      '<span class="pill sun"><span class="d"></span>Held</span><div class="track2" aria-hidden="true"><span></span></div><span class="mono" style="font-size:11px;color:var(--ink-3)">2:00 / 3:00</span></div>'));
+
+    var grid=el('<div class="live-grid"></div>');
+    var left=el('<div style="display:flex;flex-direction:column;gap:16px"></div>');
+    left.appendChild(el('<div class="card"><div class="hd"><h3>Model-proposed response patterns · awaiting your review</h3><span class="pill sun" style="margin-left:auto"><span class="d"></span>AI · simulated</span></div><div class="bd" id="miscBody" style="display:flex;flex-direction:column;gap:10px"></div></div>'));
+    left.appendChild(el('<div class="card"><div class="bd" id="releaseBox"></div></div>'));
+    grid.appendChild(left);
+    var right=el('<div style="display:flex;flex-direction:column;gap:16px"></div>');
+    right.appendChild(el('<div class="card"><div class="hd"><h3>Checkpoint status</h3></div><div class="bd"><div class="ring-wrap"><div class="ring" id="gateRing"><div class="inner"><b id="ringN">0/0</b><small>responses</small></div></div>'+
+      '<div><div style="font-weight:750" id="ringMsg">Responses in — your review pending</div><div style="font-size:12px;color:var(--ink-2);margin-top:3px">The teacher decides whether to progress — logged to the session log. The model does not release the checkpoint.</div></div></div></div></div>'));
+    right.appendChild(el('<div class="card"><div class="hd"><h3>The class</h3><span class="pill mute" style="margin-left:auto"><span class="d"></span>pseudonymised</span></div><div class="bd"><div class="tiles" id="tileGrid" role="list" aria-label="Class response status"></div>'+
+      '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">'+
+      '<span class="pill acc"><span class="d"></span>On-pattern (proposed)</span><span class="pill mute"><span class="d"></span>Working</span><span class="pill bad"><span class="d"></span>Pattern flagged</span><span class="pill sun"><span class="d"></span>Support assigned</span></div></div></div>'));
+    grid.appendChild(right);
+    v.appendChild(grid);c.appendChild(v);
+    renderTiles();renderMisc();renderRing();renderRelease();
+  }
+  function renderTiles(){
+    var g=$("#tileGrid");if(!g)return;g.innerHTML="";
+    var lab={onpat:"on-pattern (proposed)",working:"working",flag:"pattern flagged for review",followup:"support assigned · follow-up open"};
+    pupils.forEach(function(p){g.appendChild(el('<div class="tile '+p.state+'" role="listitem" aria-label="'+esc(who(p.id))+', '+lab[p.state]+'">'+p.id.replace("5A-","")+'</div>'));});
+  }
+  function renderRing(){
+    var r=$("#gateRing");if(!r)return;var pct=Math.round(respondedCount()/pupils.length*100);
+    r.style.setProperty("--p",pct);$("#ringN").textContent=respondedCount()+"/"+pupils.length;
+    $("#ringMsg").textContent=noneFlagged()?"All responses in — your review pending":(pupils.filter(function(p){return p.state==="flag";}).length)+" pattern(s) flagged for your review";
+  }
+  function renderMisc(){
+    var b=$("#miscBody");if(!b)return;b.innerHTML="";var firstOpen=true,anyOpen=false;
+    clusters.forEach(function(cl){
+      var n=pupils.filter(function(p){return p.cluster===cl.id&&p.state==="flag";}).length;
+      if(cl.done||n===0){b.appendChild(el('<div class="pat-card done"><div class="mt">↻ '+esc(cl.label)+'</div><div class="mm">Re-teach assigned; follow-up responses in — awaiting your review. Logged.</div></div>'));}
+      else{anyOpen=true;var isFirst=firstOpen;firstOpen=false;
+        var card=el('<div class="pat-card'+(isFirst?" first":"")+'" tabindex="0" role="button" aria-label="Review pattern: '+esc(cl.label)+', '+n+' responses"><div class="mt">'+esc(cl.label)+' · '+n+' responses</div><div class="mm">'+esc(cl.detail)+'</div><div style="margin-top:10px"><button class="btn sm sun" tabindex="-1">▶ Review &amp; preview re-teach</button></div></div>');
+        card.addEventListener("click",function(){openRescue(cl);});
+        card.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();openRescue(cl);}});
+        b.appendChild(card);}
+    });
+    var working=pupils.filter(function(p){return p.state==="working";}).length;
+    if(!anyOpen&&working>0) b.appendChild(el('<div class="panel-note">Flagged patterns reviewed. '+working+' pupils have not responded yet — give them time, or use <b>Progress with plan</b> below.</div>'));
+    if(!anyOpen&&working===0) b.appendChild(el('<div class="panel-note" style="background:var(--accent-tint)">All flagged patterns reviewed and all responses are in — this is a teacher decision, not an automatic pass. Decide below.</div>'));
+  }
+  function renderRelease(){
+    var box=$("#releaseBox");if(!box)return;box.innerHTML="";
+    if(segReleased){box.appendChild(el('<div style="text-align:center;padding:6px"><div class="pill good" style="margin:0 auto"><span class="d"></span>Checkpoint 3 released by teacher</div><div style="font-size:12.5px;color:var(--ink-2);margin-top:8px">The Plant Bot evidence task is now open in the Marker Console for your review.</div></div>'));return;}
+    var flagsOpen=pupils.some(function(p){return p.state==="flag";});
+    var working=pupils.filter(function(p){return p.state==="working";}).length;
+    box.appendChild(el('<div style="display:flex;align-items:center;gap:10px;margin-bottom:10px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2 4 5v6c0 5 3.4 7.7 8 9 4.6-1.3 8-4 8-9V5l-8-3Z"/></svg><div style="font-weight:750">Teacher checkpoint decision</div></div>'));
+    var can=!flagsOpen&&working===0;
+    var lbl=can?'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M20 6 9 17l-5-5"/></svg> Progress the class':flagsOpen?'Review the flagged patterns first':working+' pupil(s) have not responded — use Progress with plan';
+    var primary=el('<button class="btn '+(can?"good":"")+'" '+(can?"":"disabled")+' style="width:100%;justify-content:center">'+lbl+'</button>');
+    box.appendChild(primary);
+    var plan=el('<button class="btn sm" '+(flagsOpen?"disabled":"")+' style="width:100%;justify-content:center;margin-top:8px">Progress with plan ('+working+' to follow up)</button>');
+    box.appendChild(plan);
+    box.appendChild(el('<div style="font-size:11px;color:var(--ink-3);margin-top:10px">Progression is a teacher decision. "Progress with plan" moves the class on and schedules private, non-punitive follow-up for anyone who hasn’t responded — never triggered solely by model output. The decision is logged.</div>'));
+    if(can) primary.addEventListener("click",function(){releaseGate(false);});
+    if(!flagsOpen) plan.addEventListener("click",function(){releaseGate(true);});
+  }
+  function openRescue(cl){
+    var n=pupils.filter(function(p){return p.cluster===cl.id&&p.state==="flag";}).length;
+    var root=$("#modalRoot");
+    var m=el('<div class="scrim"><div class="modal" role="dialog" aria-modal="true" tabindex="-1" aria-labelledby="rescueTitle">'+
+      '<div class="mh"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--sun)" stroke-width="1.8"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><rect x="7" y="7" width="10" height="10" rx="2"/></svg><h3 id="rescueTitle">Review pattern &amp; approve a re-teach</h3><span class="pill sun" style="margin-left:auto"><span class="d"></span>'+n+' responses</span></div>'+
+      '<div class="mb">'+
+        '<div class="panel-note" style="background:var(--sun-tint);border-color:color-mix(in srgb,var(--sun) 22%,transparent);color:var(--sun-ink)">The model proposed this <b>pattern</b> from '+n+' fictional responses. You decide whether it is a real misconception. The AI has drafted a 60-second avatar re-teach — <b>you own it</b>, edit anything, then assign. It reaches only these '+n+' synthetic candidate slots; nothing is sent externally.</div>'+
+        '<div><div class="label" style="margin-bottom:6px">Drafted segment script <span style="color:var(--ink-3);text-transform:none;letter-spacing:0">· highlighted word is editable</span></div><div class="script">'+cl.script+'</div></div>'+
+        '<div><label class="label" for="checkQ" style="margin-bottom:6px;display:block">Check question</label><input type="text" id="checkQ" value="'+esc(cl.check)+'" style="width:100%" /></div>'+
+      '</div>'+
+      '<div class="mf"><button class="btn" id="rescueCancel">Discard</button><button class="btn sun" id="rescueSend"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7Z"/></svg> Assign teacher-approved support ('+n+')</button></div>'+
+      '</div></div>');
+    root.appendChild(m);
+    var restore=trapFocus(m,m.querySelector(".modal"),close);
+    function close(){restore&&restore();root.innerHTML="";}
+    $("#rescueCancel",m).addEventListener("click",close);
+    m.addEventListener("click",function(e){if(e.target===m)close();});
+    var risky=m.querySelector(".risky");
+    if(risky){risky.setAttribute("contenteditable","true");risky.setAttribute("role","textbox");risky.setAttribute("aria-label","Editable word in the re-teach script");risky.setAttribute("tabindex","0");risky.addEventListener("click",function(e){e.stopPropagation();});}
+    $("#rescueSend",m).addEventListener("click",function(){
+      var edited=(m.querySelector(".risky")||{}).textContent||"";var q=($("#checkQ",m).value||"").trim();
+      cl.done=true;
+      pupils.forEach(function(p){if(p.cluster===cl.id&&p.state==="flag"){p.state="followup";}});
+      renderTiles();renderRing();
+      log("Teacher · S. Hussain","Support assigned (demo)","Checkpoint 3 · '"+cl.label+"' — teacher-approved 60-sec re-teach (key word: '"+edited+"'; check: '"+q+"') assigned to "+n+" synthetic candidate slots. Recorded locally; no message was sent.","sun");
+      toast("Support assigned to "+n+" slots — recorded locally, nothing sent");
+      close();
+      renderMisc();renderRelease();
+      setTimeout(function(){
+        renderTiles();renderRing();renderMisc();renderRelease();
+        log("Model (simulated)","Follow-up responses received","Checkpoint 3 · '"+cl.label+"' — "+n+" follow-up responses received in this synthetic scenario. Correctness and any change remain unverified pending human marking and moderation.","info");
+      },1100);
+    });
+  }
+  function releaseGate(withPlan){
+    var stillN=pupils.filter(function(p){return p.state==="working";}).length;segReleased=true;
+    unit.nodes.forEach(function(x){if(x.id==="g3"){x.status="cleared";x.m="Teacher checkpoint · released by teacher (synthetic scenario)";}if(x.id==="assess"){x.status="open";x.m="Branded Plant Bot evidence task · open in Marker Console";}});
+    if(withPlan&&stillN>0){
+      pupils.forEach(function(p){if(p.state==="working"){p.state="followup";}});
+      log("Teacher · S. Hussain","Progressed with plan","Checkpoint 3 released by teacher; "+stillN+" pupil(s) with no response yet placed in private, non-punitive follow-up (not skipped, not marked). Teacher decision — logged.","warn");
+      toast("Class progressed — "+stillN+" pupil(s) in follow-up");
+    }else{
+      log("Teacher · S. Hussain","Checkpoint released","Checkpoint 3 (Selection) released for the class after the teacher reviewed all flagged patterns. Teacher decision of record: S. Hussain.","good");
+      toast("Checkpoint 3 released by you");
+    }
+    renderTiles();renderRing();renderMisc();renderRelease();updateBadges();
+  }
+
+  // ---- live Claude engine (gated proxy at /api/mark; API key stays server-side) ----
+  function curAI(s){ return (state.liveAI && s.live) ? s.live : s.ai; }
+  function fetchLiveMark(s, done){
+    // Policy boundary: only the fixture id crosses the wire — the synthetic
+    // script, rubric and prompts are held server-side in the worker.
+    fetch("/api/mark",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({fixtureId:s.sid,pass:state.demoPass})})
+      .then(function(r){return r.json().then(function(d){return {ok:r.ok,d:d};});})
+      .then(function(res){
+        if(res.ok && res.d && typeof res.d.mark!=="undefined"){
+          var ev=(res.d.ev||[]).map(function(e){return [e && e.met ? "yes":"no", (e&&e.note)||""];});
+          while(ev.length<RUBRIC.length) ev.push(["no",""]);
+          s.live={mark:res.d.mark,conflict:res.d.conflict==="review"?"review":"none",fb:res.d.fb||"",engine:"claude",model:res.d.model||"",ev:ev};
+          log("Model (Claude · live)","Shadow suggestion generated","Candidate "+s.sid+" — real Claude proposed "+res.d.mark+"/"+MAX+" against the rubric (synthetic data, gated proxy). Awaiting your decision.","sun");
+          done(null);
+        } else { done((res.d&&(res.d.message||res.d.error))||"unavailable"); }
+      })
+      .catch(function(e){ done(String(e)); });
+  }
+  function openPasscode(){
+    var root=$("#modalRoot");
+    var m=el('<div class="scrim"><div class="modal" role="dialog" aria-modal="true" tabindex="-1" aria-labelledby="pcTitle" style="max-width:450px"><div class="mh"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.8"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><rect x="7" y="7" width="10" height="10" rx="2"/></svg><h3 id="pcTitle">Run the marking on real Claude</h3></div><div class="mb"><p style="font-size:13px;color:var(--ink-2)">Live mode sends the <b>synthetic</b> answer + rubric to Claude through a gated, server-side proxy — the API key never touches your browser. It is passcode-gated so public traffic can’t spend the key. Enter the demo passcode to switch the marking engine to live Claude.</p><div><label class="label" for="pcInput" style="margin-bottom:6px;display:block">Demo passcode</label><input type="password" id="pcInput" aria-label="Demo passcode" style="width:100%" placeholder="passcode" /></div></div><div class="mf"><button class="btn" id="pcCancel">Cancel</button><button class="btn primary" id="pcOk">Switch to live Claude</button></div></div></div>');
+    root.appendChild(m);var restore=trapFocus(m,m.querySelector(".modal"),close);
+    function close(){restore&&restore();root.innerHTML="";}
+    $("#pcCancel",m).addEventListener("click",close);m.addEventListener("click",function(e){if(e.target===m)close();});
+    $("#pcOk",m).addEventListener("click",function(){var v=($("#pcInput",m).value||"").trim();if(!v){toast("Enter the demo passcode.");return;}state.demoPass=v;state.liveAI=true;state.revealAI=false;submissions.forEach(function(s){s.live=null;});close();toast("Marking engine: live Claude (gated). Reveal a suggestion to call it.");updateEnginePill();renderMarking();});
+  }
+
+  // ---------- MARKER CONSOLE (human-first) ----------
+  function renderMarking(){
+    var c=$("#content");c.innerHTML="";var v=el('<div class="view"></div>');
+    v.appendChild(el('<div class="view-head"><h1>Marker Console · Plant Bot evidence task (Selection)</h1><p>Form your own judgement against the rubric first, then reveal the model’s <b>shadow suggestion</b>. The model proposes; it does not decide correctness. Nothing is a grade until you sign it — and one draft here reads a wrong answer as fine, so the human is what catches it. <span style="color:var(--ink-3)">Keys (when this panel has focus): <span class="kbd">↑</span><span class="kbd">↓</span> select</span></p></div>'));
+    var eng=el('<div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap"><span class="label" style="margin:0">AI engine</span><div class="seg" role="group" aria-label="AI engine"><button class="'+(!state.liveAI?"on":"")+'" data-eng="sim">Simulated</button><button class="'+(state.liveAI?"on":"")+'" data-eng="live">Live · Claude</button></div><span class="mono" style="font-size:11px;color:var(--ink-3)">'+(state.liveAI?"real Claude · gated proxy · synthetic data only":"self-contained · no network call")+'</span></div>');
+    v.appendChild(eng);
+    $('[data-eng="sim"]',eng).addEventListener("click",function(){state.liveAI=false;state.revealAI=false;renderMarking();});
+    $('[data-eng="live"]',eng).addEventListener("click",function(){ if(state.demoPass){state.liveAI=true;state.revealAI=false;submissions.forEach(function(s){s.live=null;});renderMarking();} else { openPasscode(); } });
+    var wrap=el('<div class="mark-wrap"></div>');
+    var list=el('<div class="card"><div class="hd"><h3>Responses</h3><span class="pill mute" style="margin-left:auto"><span class="d"></span>pseudonymised</span></div></div>');
+    var lb=el('<div></div>');
+    submissions.forEach(function(s){
+      var pend=s.humanMark===null;
+      var row=el('<button class="subrow'+(s.sid===state.selSub?" sel":"")+'" data-sid="'+s.sid+'"><div style="flex:1;min-width:0"><div class="who">'+esc(who(s.sid))+'</div><div class="meta">'+(pend?"awaiting your decision":"you signed "+s.humanMark+"/"+MAX)+'</div></div>'+(pend?'<span class="pill warn"><span class="d"></span>Awaiting</span>':'<span class="pill good"><span class="d"></span>'+s.humanMark+'/'+MAX+'</span>')+'</button>');
+      row.addEventListener("click",function(){state.selSub=s.sid;state.revealAI=false;renderMarking();});
+      lb.appendChild(row);
+    });
+    list.appendChild(lb);wrap.appendChild(list);
+    wrap.appendChild(renderMarkDetail());
+    v.appendChild(wrap);c.appendChild(v);
+  }
+  function subById(id){for(var i=0;i<submissions.length;i++)if(submissions[i].sid===id)return submissions[i];return submissions[0];}
+  function renderMarkDetail(){
+    var s=subById(state.selSub),pend=s.humanMark===null,signed=!pend;
+    var box=el('<div style="display:flex;flex-direction:column;gap:16px"></div>');
+    box.appendChild(el('<div class="panel-note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="flex:none;margin-top:1px"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V8a5 5 0 0 1 10 0v3"/></svg><div>This synthetic case holds a candidate code and fictional answer text — model input would be <b class="mono">Candidate '+s.sid+'</b> and the answer only, never a name. (Free text can still carry identifying detail; a real pilot would require data-minimisation and an approved data flow.)</div></div>'));
+    box.appendChild(el('<div class="card"><div class="hd"><h3>Response — '+esc(who(s.sid))+'</h3><span class="chip" style="margin-left:auto">'+MAX+' marks available</span></div><div class="bd"><div class="quote">'+esc(s.answer)+'</div>'+
+      '<div class="label" style="margin-top:14px;margin-bottom:6px">Mark scheme — your judgement</div><ul class="rubric">'+RUBRIC.map(function(r){return '<li>'+esc(r)+'</li>';}).join("")+'</ul></div></div>'));
+
+    if(signed){
+      var draft=el('<div class="ai-draft signed"></div>');
+      draft.appendChild(el('<div class="ai-head"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><rect x="7" y="7" width="10" height="10" rx="2"/></svg><span class="mk">AI shadow suggestion · '+(curAI(s).engine==="claude"?"gated-live Claude":"simulated")+'</span><span class="pill good" style="margin-left:auto"><span class="d"></span>Superseded by your decision</span></div>'));
+      draft.appendChild(markDraftBody(s));box.appendChild(draft);
+      var dec=el('<div class="card"><div class="hd"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2 4 5v6c0 5 3.4 7.7 8 9 4.6-1.3 8-4 8-9V5l-8-3Z"/></svg><h3>Your decision — marker of record</h3></div></div>');
+      var db=el('<div class="bd"></div>');
+      db.appendChild(el('<div style="display:flex;align-items:center;gap:14px"><div><div class="label">Signed mark</div><div class="markbig" style="color:var(--good-ink)">'+s.humanMark+'<span style="font-size:16px;color:var(--ink-3)">/'+MAX+'</span></div></div><div style="flex:1"><div class="label">Marker of record</div><div style="font-weight:650;margin-top:3px">S. Hussain · teacher (demo persona)</div><div style="font-size:12px;color:var(--ink-3);margin-top:2px">'+(s.markedFirst?"Your own mark was locked in before the model’s suggestion was revealed. ":"")+(s.humanMark===curAI(s).mark?"After review, matched the model’s suggestion.":"Differed from the model’s suggestion on review.")+' Recorded in the session log.</div></div><span class="pill good"><span class="d"></span>Signed</span></div>'));
+      var re=el('<button class="btn sm" style="margin-top:14px">Reopen decision</button>');
+      re.addEventListener("click",function(){s.humanMark=null;state.revealAI=false;log("Teacher · S. Hussain","Decision reopened","Candidate "+s.sid+" — returned to awaiting your decision.","info");updateBadges();renderMarking();});
+      db.appendChild(re);dec.appendChild(db);box.appendChild(dec);
+      return box;
+    }
+
+    // human-first: mark against the rubric BEFORE revealing the model
+    var dec=el('<div class="card"><div class="hd"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2 4 5v6c0 5 3.4 7.7 8 9 4.6-1.3 8-4 8-9V5l-8-3Z"/></svg><h3>Step 1 · Your judgement against the rubric</h3></div></div>');
+    var db=el('<div class="bd"></div>');
+    db.appendChild(el('<div class="fieldrow" style="gap:18px"><div><label class="label" for="humanMark">Your mark</label><div style="display:flex;align-items:center;gap:8px;margin-top:4px"><input type="number" id="humanMark" aria-label="Your mark out of '+MAX+'" min="0" max="'+MAX+'" step="1" placeholder="—" value="'+(s.provMark!=null?esc(String(s.provMark)):"")+'" /> <span style="color:var(--ink-3)">/ '+MAX+'</span></div></div><div style="flex:1;min-width:200px"><label class="label" for="humanNote">Note (optional)</label><textarea id="humanNote" aria-label="Marking note (optional)" placeholder="Your reasoning against the rubric…">'+(s.provNote?esc(s.provNote):"")+'</textarea></div></div>'));
+    setTimeout(function(){ var hm=$("#humanMark"),hn=$("#humanNote"); if(hm) hm.addEventListener("input",function(){ s.provMark=this.value; }); if(hn) hn.addEventListener("input",function(){ s.provNote=this.value; }); },0);
+    if(!state.revealAI){
+      var reveal=el('<button class="btn" id="revealAI" style="margin-top:14px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg> Step 2 · Reveal '+(state.liveAI?"live Claude":"AI shadow")+' suggestion</button>');
+      reveal.addEventListener("click",function(){
+        // Human-first is ENFORCED, not suggested: no reveal without your own
+        // valid mark, and the mark is locked to this script before the model
+        // shows its hand.
+        var raw=$("#humanMark").value, m=parseInt(raw,10);
+        if(raw===""||isNaN(m)||m<0||m>MAX){ toast("Human-first: enter your own mark (0–"+MAX+") before revealing the model."); $("#humanMark").focus(); return; }
+        s.provMark=String(m); s.provNote=($("#humanNote").value||"").trim(); s.markedFirst=true;
+        if(state.liveAI && !s.live){ this.disabled=true; this.innerHTML='<span class="mono" style="font-size:12px">Asking Claude…</span>'; fetchLiveMark(s,function(err){ if(err) toast("Live Claude unavailable ("+err+") — showing simulated"); state.revealAI=true; renderMarking(); }); }
+        else { state.revealAI=true; renderMarking(); }
+      });
+      db.appendChild(reveal);
+      db.appendChild(el('<div style="font-size:11.5px;color:var(--ink-3);margin-top:10px">Form your own view first — Reveal stays locked until your mark is entered, by design.</div>'));
+      dec.appendChild(db);box.appendChild(dec);
+      return box;
+    }
+    // revealed
+    dec.appendChild(db);box.appendChild(dec);
+    var draft=el('<div class="ai-draft"></div>');
+    draft.appendChild(el('<div class="ai-head"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><rect x="7" y="7" width="10" height="10" rx="2"/></svg><span class="mk">Step 2 · AI shadow suggestion · '+(curAI(s).engine==="claude"?"gated-live Claude":"simulated")+'</span><span class="pill warn" style="margin-left:auto"><span class="d"></span>A suggestion, not a grade</span></div>'));
+    draft.appendChild(markDraftBody(s));box.appendChild(draft);
+    var dec2=el('<div class="card"><div class="hd"><h3>Step 3 · Resolve &amp; sign</h3></div></div>');
+    var db2=el('<div class="bd"></div>');
+    var acts=el('<div class="fieldrow" style="gap:10px"></div>');
+    var accept=el('<button class="btn" id="acceptBtn">Use the model’s suggestion ('+curAI(s).mark+'/'+MAX+')</button>');
+    accept.addEventListener("click",function(){$("#humanMark").value=curAI(s).mark;});
+    var sign=el('<button class="btn good" id="signBtn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M20 6 9 17l-5-5"/></svg> Sign as marker of record</button>');
+    sign.addEventListener("click",doSign);
+    acts.appendChild(accept);acts.appendChild(sign);db2.appendChild(acts);
+    db2.appendChild(el('<div style="font-size:11.5px;color:var(--ink-3);margin-top:10px">Enter your own mark, or adopt the suggestion, then sign. The model cannot write a mark to the record — signing is human-only, by design.</div>'));
+    dec2.appendChild(db2);box.appendChild(dec2);
+    return box;
+  }
+  function markDraftBody(s){
+    var src=curAI(s);
+    var wrap=el('<div></div>');
+    var badge=src.engine==="claude"?'<span class="pill acc" style="margin-left:6px"><span class="d"></span>Claude · live'+(src.model?' · '+esc(src.model):'')+'</span>':'<span class="pill mute" style="margin-left:6px"><span class="d"></span>simulated</span>';
+    var confPill=src.conflict==="none"?'<span class="pill mute"><span class="d"></span>No rubric conflict flagged</span>':'<span class="pill warn"><span class="d"></span>Review required</span>';
+    var ev=(src.ev||[]).map(function(e){return '<li><span class="'+(e[0]==="yes"?"yes":"no")+'" aria-hidden="true">'+(e[0]==="yes"?"✓":"✗")+'</span><span class="sr-only">'+(e[0]==="yes"?"Model reads as met: ":"Model reads as not met: ")+'</span>'+esc(e[1])+'</li>';}).join("");
+    wrap.appendChild(el('<div class="fieldrow" style="gap:18px;align-items:flex-start"><div><div class="label">Model’s suggested mark '+badge+'</div><div class="markbig">'+src.mark+'<span style="font-size:16px;color:var(--ink-3)">/'+MAX+'</span></div><div style="margin-top:6px">'+confPill+'</div></div>'+
+      '<div style="flex:1;min-width:220px"><div class="label">Model’s reading against the rubric</div><ul class="evlist">'+ev+'</ul><div style="font-size:12px;color:var(--ink-2);margin-top:8px">'+esc(src.fb)+'</div></div></div>'));
+    return wrap;
+  }
+  function doSign(){
+    var s=subById(state.selSub);if(s.humanMark!==null)return;
+    var raw=$("#humanMark").value;if(raw===""||raw===null){toast("Enter your own mark first (0–"+MAX+").");return;}
+    var m=parseInt(raw,10);
+    if(isNaN(m)||m<0||m>MAX){toast("Enter a mark between 0 and "+MAX+".");return;}
+    var note=($("#humanNote").value||"").trim(),differed=m!==curAI(s).mark;s.humanMark=m;
+    log("Teacher · S. Hussain",differed?"Signed — differed from model":"Signed — matched model","Candidate "+s.sid+" — you signed "+m+"/"+MAX+(differed?" ("+(curAI(s).engine==="claude"?"Claude":"model")+" suggested "+curAI(s).mark+"/"+MAX+")":"")+(note?". Note: "+note:"."),differed?"warn":"good");
+    toast(differed?"Signed "+m+"/"+MAX+" — you differed from the model":"Signed "+m+"/"+MAX);
+    updateBadges();renderMarking();
+  }
+
+  // ---------- INSIGHTS (evaluation design — no results) ----------
+  function renderInsights(){
+    var c=$("#content");c.innerHTML="";var v=el('<div class="view"></div>');
+    v.appendChild(el('<div class="view-head"><h1>Insights — evaluation design</h1><p>How the loop is <b>designed</b> to read whether teaching worked — not a set of results. No real learner outcome data is shown, and this concept makes no attainment, progress or improvement claim. A future authorised pilot would pre-register measures and use completed, human-marked and moderated evidence.</p></div>'));
+
+    v.appendChild(el('<div class="card"><div class="hd"><h3>The measurement loop · method, not results</h3><span class="pill mute" style="margin-left:auto"><span class="d"></span>design</span></div><div class="bd">'+
+      '<div class="loop"><span class="step">Baseline</span><span class="arr">→</span><span class="step">Teach</span><span class="arr">→</span><span class="step on">Assess (human-marked)</span><span class="arr">→</span><span class="step">Reteach / stretch</span><span class="arr">→</span><span class="step">Re-assess &amp; moderate</span></div>'+
+      '<p style="font-size:12.5px;color:var(--ink-2);margin-top:14px">Each stage is instrumented so that any judgement about whether learning happened rests on <b>human-marked, moderated</b> evidence — with at least a 10% double-marking sample — never on model output. A single response never establishes mastery.</p></div></div>'));
+
+    var grid=el('<div class="grid cols-2" style="margin-top:16px"></div>');
+    grid.appendChild(el('<div class="card"><div class="hd"><h3>Model-proposed patterns · teacher-reviewed</h3><span class="pill sun" style="margin-left:auto"><span class="d"></span>proposed · AI</span></div><div class="bd" style="display:flex;flex-direction:column;gap:10px">'+
+      '<div class="pat-card done" style="cursor:default"><div class="mt">↻ Describes doing both paths</div><div class="mm">6 synthetic responses · proposed by the model · a teacher reviewed the evidence in this scenario</div></div>'+
+      '<div class="pat-card done" style="cursor:default"><div class="mt">↻ Ordered steps, no condition</div><div class="mm">2 synthetic responses · proposed by the model · teacher-reviewed in this scenario</div></div>'+
+      '<div style="font-size:12px;color:var(--ink-3)">Patterns are proposed, grouped and pseudonymised — the teacher decides what each one means. No correctness, mastery or improvement is claimed here.</div></div></div>'));
+    grid.appendChild(el('<div class="card"><div class="hd"><h3>What a real pilot would report</h3><span class="pill warn" style="margin-left:auto"><span class="d"></span>not this prototype</span></div><div class="bd"><ul style="margin:0;padding-left:18px;color:var(--ink-2);font-size:12.5px;line-height:1.7"><li>Pre-registered measures agreed before teaching</li><li>Completed, human-marked, <b>moderated</b> evidence only</li><li>Baseline vs re-assessment on the same construct</li><li>Criterion states (Year 5 ladder): Beginning · Developing · Secure · Greater depth — never a bare percentage or class average</li><li>Draft reports a teacher edits and approves before anyone sees them</li></ul><div style="font-size:11.5px;color:var(--ink-3);margin-top:12px">This concept shows the <em>instrument</em>, not a result. No pupil attainment, progress or improvement figure appears anywhere in it.</div></div></div>'));
+    v.appendChild(grid);c.appendChild(v);
+  }
+
+  // ---------- STUDIO ----------
+  function renderStudio(){
+    var c=$("#content");c.innerHTML="";var v=el('<div class="view"></div>');
+    v.appendChild(el('<div class="view-head"><h1>Studio — author a unit</h1><p>Describe the mission in one line and Solstra drafts an editable unit — segments, checkpoints, questions and a branded evidence task. <b>You remain the marker of record; nothing is published.</b> (Draft/Edit/Discard are illustrated only — nothing is generated, stored or published.)</p></div>'));
+    v.appendChild(el('<div class="cmdbar"><div class="slash" aria-hidden="true">/</div><div style="flex:1"><label class="sr-only" for="missionInput">Mission description</label><input type="text" id="missionInput" aria-label="Mission description" style="width:100%;border:0;background:transparent;font-size:15px;padding:4px 0" value="Mission: Year 5 pupils can explain how Plant Bot uses inputs → process → outputs, and where selection happens. 3 segments, F1 theme." /><div style="font-size:11.5px;color:var(--ink-3);margin-top:4px">Describe the outcome. Solstra proposes the structure (illustrated).</div></div><button class="btn primary" id="draftBtn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><rect x="7" y="7" width="10" height="10" rx="2"/></svg> Draft unit with AI</button></div>'));
+    var out=el('<div id="studioOut" style="margin-top:16px"></div>');v.appendChild(out);c.appendChild(v);
+    var ghost=el('<div class="scaf" style="opacity:.6"><div class="sh"><b style="font-size:13.5px;color:var(--ink-3)">Solstra will propose the unit here (illustrated)</b></div></div>');
+    for(var i=0;i<4;i++) ghost.appendChild(el('<div class="si ghost"><div class="ico2" style="background:var(--surface-2)"></div><div class="txt"><div class="t"></div><div class="d"></div></div></div>'));
+    out.appendChild(ghost);
+    out.appendChild(el('<div class="panel-note" style="margin-top:12px">Solstra will propose segments, checkpoints, questions and a branded evidence task. Nothing is created until you approve.</div>'));
+    $("#draftBtn").addEventListener("click",function(){var b=this;b.innerHTML='<span class="mono" style="font-size:12px">Drafting…</span>';b.disabled=true;setTimeout(function(){renderScaffold(out);b.disabled=false;b.innerHTML='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><rect x="7" y="7" width="10" height="10" rx="2"/></svg> Re-draft';log("Model (simulated)","Unit drafted (illustrated)","Studio proposed a 3-segment Plant Bot unit. Awaiting teacher approval; nothing published.","sun");},700);});
+  }
+  function renderScaffold(out){
+    out.innerHTML="";
+    var items=[["a","Segment 1 · Inputs","3-min avatar script: how Plant Bot senses (moisture, light). Year 5-appropriate language, F1 framing."],
+      ["g","Checkpoint 1 · Inputs","Teacher checkpoint: 'Name one input Plant Bot uses and what it senses.'"],
+      ["a","Segment 2 · Process & Output","Script: Plant Bot decides then acts (pump on / wait). Worked example."],
+      ["g","Checkpoint 2 · Process & Output","Teacher checkpoint: 'What does Plant Bot do after it senses dry soil?'"],
+      ["a","Segment 3 · Selection","Script: choosing ONE path on a condition. Notes the 'do both paths' pattern to watch for."],
+      ["g","Checkpoint 3 · Selection","Teacher checkpoint: 'What does Plant Bot do when the soil is NOT dry?'"],
+      ["s","Evidence task skin · F1 Mission","Branded Plant Bot evidence task: crest, mission colours, #PassionToTheFinishLine. Rubric editable."]];
+    var scaf=el('<div class="scaf"><div class="sh"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.8"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><rect x="7" y="7" width="10" height="10" rx="2"/></svg><b style="font-size:13.5px">Solstra proposes · Plant Bot (Year 5)</b><span class="pill sun" style="margin-left:auto"><span class="d"></span>AI · simulated</span></div></div>');
+    items.forEach(function(it){var icoClass=it[0]==="g"?"g":it[0]==="s"?"a":"";var icon=it[0]==="g"?'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>':it[0]==="s"?'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M9 11l3 3 8-8"/></svg>':'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="m10 8 6 4-6 4V8Z"/></svg>';scaf.appendChild(el('<div class="si"><div class="ico2 '+icoClass+'">'+icon+'</div><div class="txt"><div class="t">'+esc(it[1])+'</div><div class="d">'+esc(it[2])+'</div></div><div class="acts"><button class="btn sm">Edit</button><button class="btn sm">Discard</button></div></div>'));});
+    out.appendChild(scaf);
+    var bar=el('<div style="display:flex;align-items:center;gap:12px;margin-top:14px;flex-wrap:wrap"><div class="panel-note" style="flex:1;min-width:240px"><b>You remain the marker of record.</b> Accept, edit or discard each block. Nothing reaches a pupil until you publish.</div><button class="btn good" id="pubBtn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M20 6 9 17l-5-5"/></svg> Approve draft (session)</button></div>');
+    out.appendChild(bar);
+    $("#pubBtn",bar).addEventListener("click",function(){log("Teacher · S. Hussain","Approval recorded (session)","Plant Bot (Year 5) — you approved the AI-drafted unit in this session. Nothing was published.","good");toast("Approval recorded in this session — nothing published");});
+  }
+
+  // ---------- TRUST LEDGER ----------
+  function renderLedger(){
+    var c=$("#content");c.innerHTML="";var v=el('<div class="view"></div>');
+    v.appendChild(el('<div class="view-head"><h1>Trust Ledger</h1><p>The "Legal Spine" as an interface concept: what a model may <b>propose</b>, what only a human may <b>decide</b>, and a session-only log for internal teaching, moderation and governance review. This prototype is not inspection evidence.</p></div>'));
+    v.appendChild(el('<div class="seal"><div class="shield"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M12 3 4 6v6c0 5 3.4 7.7 8 9 4.6-1.3 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></div><div><div style="font-weight:800;font-size:14.5px">Illustrative data-flow boundary</div><div style="font-size:12.5px;color:var(--ink-2)">No data is transmitted in this file — no backend or model is connected. It illustrates the intended boundary: names never enter the model payload; a school running this would keep analysis in-tenant rather than pasting pupil work into a public chatbot. Hosting, retention, access control and security are not implemented or verified here.</div></div><button class="btn sm" id="dpiaBtn" style="margin-left:auto">Preview DPIA evidence checklist</button></div>'));
+
+    var controls=el('<div class="card" style="margin-top:16px"><div class="hd"><h3>Controls</h3></div></div>');
+    var body=el('<div></div>');
+    function rowLocked(t,d){return '<div class="gov-row"><div><div class="t">'+t+'</div><div class="d">'+d+'</div></div><div class="ctl"><span class="pill good"><span class="d"></span>Enforced</span><span class="locktag"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Locked on</span></div></div>';}
+    function rowTog(t,d,on,key){return '<div class="gov-row"><div><div class="t" id="gt-'+key+'">'+t+'</div><div class="d">'+d+'</div></div><div class="ctl"><span class="toggle govtog '+(on?"":"off")+'" data-key="'+key+'" tabindex="0" role="switch" aria-checked="'+on+'" aria-labelledby="gt-'+key+'"><span class="track" aria-hidden="true"></span></span></div></div>';}
+    body.appendChild(el(rowLocked("Human as the marker of record","Only a named person can write a mark to the record. The model proposes patterns and drafts; it never decides correctness or awards a mark.")));
+    body.appendChild(el(rowLocked("Simulated shadow-mode only","The model never issues a live grade. Promotion to any live use is blocked in this concept.")));
+    body.appendChild(el(rowLocked("Model-payload pseudonymisation","Names never enter the model payload. A teacher may view the local roster for a defined purpose; that access is logged and does not change the payload. Pseudonymised data is still personal data.")));
+    body.appendChild(el(rowLocked("Under-13 pattern — no direct pupil model accounts","Younger pupils never hold direct model access; interaction is teacher-mediated throughout.")));
+    body.appendChild(el(rowTog("Self-host / data-in-house","A deployment option: run the model on the school’s own hardware so submission data never leaves the estate. Off in this concept (not implemented).",gov.selfHost,"selfHost")));
+    controls.appendChild(body);v.appendChild(controls);
+
+    var gate=el('<div class="grid cols-2" style="margin-top:16px"></div>');
+    gate.appendChild(el('<div class="card"><div class="hd"><h3>DPIA gate</h3><span class="pill warn" style="margin-left:auto"><span class="d"></span>Required — not completed</span></div><div class="bd"><p style="font-size:13px;color:var(--ink-2)">This simulated build sends no pupil data to a model. Any live pilot remains <b>blocked</b> pending a deployment-specific DPIA, documented data flow, processor terms, security review and authorised sign-off. A DPIA would be necessary, but would not by itself approve live use.</p></div></div>'));
+    gate.appendChild(el('<div class="card"><div class="hd"><h3>Promote to live AI marking</h3></div><div class="bd"><p style="font-size:13px;color:var(--ink-2);margin-bottom:12px">Automated marking of record is out of scope; only simulated shadow suggestions are illustrated.</p><button class="btn" disabled title="Blocked: simulated shadow-mode only. A human is the marker of record.">Enable live AI marking</button><div style="font-size:11.5px;color:var(--bad-ink);margin-top:10px;display:flex;gap:7px;align-items:center"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Blocked by design — shadow-mode-only &amp; human marker of record are locked.</div></div></div>'));
+    v.appendChild(gate);
+
+    var auditCard=el('<div class="card" style="margin-top:16px"><div class="hd"><h3>Session event log</h3><span class="chip" style="margin-left:auto">resets on reload · '+audit.length+' events · not persistent or tamper-evident</span></div></div>');
+    var aw=el('<div class="ledger"></div>');
+    var rows=audit.map(function(a){var kd=a.kind==="good"?"good":a.kind==="warn"?"warn":a.kind==="bad"?"bad":a.kind==="sun"?"sun":"mute";return '<tr'+(a.n===seq-1?' class="flash"':'')+'><td class="ts">'+a.ts+'</td><td class="who2">'+esc(a.actor)+'</td><td><span class="pill '+kd+'" style="margin-bottom:3px"><span class="d"></span>'+esc(a.action)+'</span><div style="color:var(--ink-2);font-size:12px">'+esc(a.detail)+'</div></td></tr>';}).join("");
+    aw.appendChild(el('<table><thead><tr><th scope="col" style="width:72px">Time</th><th scope="col" style="width:150px">Actor</th><th scope="col">Event</th></tr></thead><tbody>'+rows+'</tbody></table>'));
+    auditCard.appendChild(aw);v.appendChild(auditCard);
+    c.appendChild(v);
+
+    $("#dpiaBtn").addEventListener("click",function(){log("Admin","DPIA checklist previewed (simulated)","Evidence checklist previewed locally. No DPIA was completed and no file was exported.","warn");toast("Checklist previewed locally — no DPIA completed, nothing exported");});
+    Array.prototype.forEach.call(v.querySelectorAll(".govtog"),function(t){function flip(){var k=t.getAttribute("data-key");gov[k]=!gov[k];log("Admin","Deployment option changed (concept)",({selfHost:"Self-host / data-in-house"})[k]+" set to "+(gov[k]?"ON":"OFF")+" (not implemented in this concept).",gov[k]?"good":"warn");renderLedger();}t.addEventListener("click",flip);t.addEventListener("keydown",function(e){if(e.key===" "||e.key==="Enter"){e.preventDefault();flip();}});});
+  }
+
+  function trapFocus(scrim,dialog,onClose){
+    var sel='button:not([disabled]),input,textarea,select,[tabindex]:not([tabindex="-1"]),[contenteditable="true"]';
+    var prev=document.activeElement;var f=[].slice.call(dialog.querySelectorAll(sel));(f[0]||dialog).focus();
+    scrim.addEventListener("keydown",function(e){if(e.key==="Escape"){e.preventDefault();onClose();}else if(e.key==="Tab"&&f.length){var a=document.activeElement;if(e.shiftKey&&a===f[0]){e.preventDefault();f[f.length-1].focus();}else if(!e.shiftKey&&a===f[f.length-1]){e.preventDefault();f[0].focus();}}});
+    return function restore(){if(prev&&prev.focus)prev.focus();};
+  }
+
+  // ================= STREAM / ASSISTANTS (Gems) / NOTEBOOK (grounded) =================
+  var posts=[
+    {id:1,author:"Ustadh Saqub",role:"teacher",tag:"Announcement",time:"Mon 09:12",status:"published",body:"Assalamu alaikum Year 5 — your Plant Bot mission materials are now live in Classwork. Start with the Mission Control Slides, then the revision guide. Your mission: explain how Plant Bot uses inputs, processing, outputs, databases, selection and safe machine help. #PassionToTheFinishLine"},
+    {id:2,author:"Ustadh Saqub",role:"teacher",tag:"Material",time:"Mon 09:14",status:"published",body:"Segment 3 (Selection) is attached — watch, then answer the 5 questions in your linked doc. No grades or private feedback are released from this material."},
+    {id:3,author:"Candidate 5A-03",role:"pupil",tag:"Question",time:"Mon 09:40",status:"awaiting",body:"Ustadh, is the moisture sensor an input or an output?"},
+    {id:4,author:"Candidate 5A-07",role:"pupil",tag:"Response",time:"Mon 09:41",status:"awaiting",body:"I think selection is when Plant Bot does both jobs at the same time?"}
+  ];
+  // NOTE: the sys/groundingSys strings below are a read-only MIRROR for the UI.
+  // The authoritative prompts live server-side in _worker.js (the policy
+  // boundary) — the client can only name an allowlisted assistant id.
+  var assistants=[
+    {id:"code",name:"Code Breaker",subj:"Year 7 · Python",ico:"⌘",col:"var(--accent)",desc:"Debugging and code explanations — hints and questions, never the finished answer.",guard:"Year 7 · hints only, no full solutions · computing only",
+      sys:"You are 'Code Breaker', a Year 7 (age 11) computing helper in a UK school. Give HINTS and ask guiding questions; NEVER give finished code or the full answer — the pupil must think it through. Stay strictly on computing. If asked anything off-topic, personal, or unsafe, reply exactly: 'That is one for your teacher — let us ask Ustadh Saqub.' UK English, warm, 2-3 sentences maximum.",sim:"Before I hint — what does your code do right now, and what did you want it to do? Try printing the value just before the line that breaks, and tell me what you see."},
+    {id:"path",name:"Pathfinder",subj:"Study skills",ico:"⇢",col:"var(--sun)",desc:"Plans revision and breaks tasks into steps — method, not answers.",guard:"Study skills · method only · no subject answers",
+      sys:"You are 'Pathfinder', a study-skills coach for UK secondary pupils. Help them plan and break work into small steps and good questions. NEVER give subject answers. Off-topic or unsafe, reply: 'Let us ask your teacher.' UK English, brief, encouraging.",sim:"Let us break it down. What is the deadline, and what are the three biggest chunks? Pick the one you understand least and we will make a 15-minute plan for it."},
+    {id:"exam",name:"Exam Helper",subj:"iGCSE ICT (4IT1)",ico:"◎",col:"var(--warn)",desc:"Revises Edexcel iGCSE ICT concepts with exam-style questions.",guard:"KS4 · concept revision · exam technique",
+      sys:"You are 'Exam Helper' for Edexcel International GCSE ICT (4IT1). Revise concepts using short exam-style questions and mark-scheme thinking. Do NOT write full answers or essays for the pupil. Off-topic or unsafe, reply: 'Ask your teacher.' UK English, concise.",sim:"Quick one to check understanding: give me one difference between validation and verification, then I will show you how a 2-mark scheme would credit it."},
+    {id:"arch",name:"The System Architect",subj:"Year 10 · Systems",ico:"◈",col:"var(--accent-strong)",desc:"Explores inputs → process → outputs and system design.",guard:"Year 10 · systems concepts · guided",
+      sys:"You are 'The System Architect', helping Year 10 pupils reason about computer systems (inputs, processing, storage, outputs, networks). Guide with questions and small examples; do NOT do their coursework. Off-topic or unsafe, reply: 'Ask your teacher.' UK English, brief.",sim:"Picture a door-entry system. What is the input, what is the process that decides, and what is the output? Sketch those three and we will add storage next."}
+  ];
+  var notebookSources=[
+    {t:"Plant Bot Mission Control — Year 5 (slides)",body:"Plant Bot senses the world with INPUTS (a moisture sensor reads the soil; a light sensor reads brightness). It PROCESSES by asking a question about the reading. It ACTS with OUTPUTS (a pump waters; a light turns on)."},
+    {t:"Plant Bot Lesson Pack — Selection",body:"SELECTION means Plant Bot chooses ONE path based on a condition. Example: IF the soil is dry THEN water, ELSE wait. It does not do both — it picks one path using the answer to the question. Selection is different from sequence, which is doing steps in a fixed order."},
+    {t:"Plant Bot Revision Guide — Databases and safe machine help",body:"A database stores records Plant Bot can look up, like a table of plants and how much water each needs. 'Safe machine help' means an adult is always in charge: the machine suggests, a person decides."},
+    {t:"Under-13 online-safety one-pager",body:"Pupils never use their own AI accounts. A teacher runs the assistant and shows it on the board. If anything feels wrong, tell a trusted adult."}
+  ];
+  var groundingSys="You are a GROUNDED classroom notebook for Year 5 pupils (age 9-10). Answer ONLY using the SOURCES below. When you use a source, cite its exact title in square brackets like [Source: <title>]. If the answer is NOT in the sources, reply EXACTLY: 'I can only help from the lesson sources here — let us ask Ustadh Saqub.' Never use outside knowledge and never guess. UK English, short, Year-5 friendly.\n\nSOURCES:\n"+notebookSources.map(function(s){return "### "+s.t+"\n"+s.body;}).join("\n\n");
+  var gemChats={}, nbMsgs=[];
+
+  function claudeChat(assistantId,user,done){
+    if(!state.demoPass){ done("no passcode"); return; }
+    // Policy boundary: only an allowlisted assistant id crosses the wire —
+    // system prompts + the notebook's sources are held server-side.
+    fetch("/api/chat",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({assistant:assistantId,user:user,pass:state.demoPass})})
+      .then(function(r){return r.json().then(function(d){return {ok:r.ok,d:d};});})
+      .then(function(res){ if(res.ok&&res.d&&res.d.text){ done(null,res.d.text,res.d.model); } else { done((res.d&&(res.d.message||res.d.error))||"unavailable"); } })
+      .catch(function(e){ done(String(e)); });
+  }
+  // One truthful provenance pill: reflects whether the gated live-Claude path
+  // is connected this session. Individual responses carry their own badges.
+  function updateEnginePill(){
+    var p=$("#enginePill"); if(!p) return;
+    if(state.demoPass){
+      p.innerHTML='<span class="dot" aria-hidden="true"></span> GATED-LIVE CLAUDE · SYNTHETIC-ONLY';
+      p.title="A gated live-Claude path is connected for this session (passcode-gated, server-side key). All data remains wholly synthetic; every response is badged simulated or live.";
+    } else {
+      p.innerHTML='<span class="dot" aria-hidden="true"></span> SIMULATED SHADOW-MODE';
+      p.title="Simulated. The model proposes; a human decides. No live grading.";
+    }
+  }
+  function liveControl(){
+    if(state.demoPass) return '<span class="pill acc"><span class="d"></span>Live · Claude</span>';
+    return '<button class="btn sm" id="connLive"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg> Connect live Claude</button>';
+  }
+  function wireLiveControl(v,after){ var b=$("#connLive",v); if(b) b.addEventListener("click",function(){ openPasscode(); }); }
+
+  function renderStream(){
+    var c=$("#content");c.innerHTML="";var v=el('<div class="view"></div>');
+    v.appendChild(el('<div class="view-head"><h1>Stream · Year 5 · Plant Bot</h1><p>Where the class talks — teachers post announcements and materials; pupils ask and respond. <b>Nothing a pupil posts reaches the class until a teacher approves it</b> — human-gated, like the real audited classroom. All names are synthetic and pseudonymised.</p></div>'));
+    var comp=el('<div class="card"><div class="bd"><label class="label" for="postInput" style="margin-bottom:6px;display:block">Post to the class (as teacher — publishes immediately)</label><textarea id="postInput" aria-label="Announcement" placeholder="Assalamu alaikum Year 5 …"></textarea><div class="fieldrow" style="margin-top:10px;gap:12px"><button class="btn primary" id="postBtn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7Z"/></svg> Post to class</button><span style="font-size:11.5px;color:var(--ink-3)">Pupil posts arrive as “awaiting review” — you approve or hide each.</span></div></div></div>');
+    v.appendChild(comp);
+    var feed=el('<div style="display:flex;flex-direction:column;gap:12px;margin-top:16px"></div>');
+    posts.forEach(function(p){ if(p.hidden) return; feed.appendChild(postCard(p)); });
+    v.appendChild(feed);c.appendChild(v);
+    $("#postBtn").addEventListener("click",function(){ var t=($("#postInput").value||"").trim(); if(!t){toast("Write something to post.");return;} posts.unshift({id:Date.now(),author:"Ustadh Saqub",role:"teacher",tag:"Announcement",time:"just now",status:"published",body:t}); log("Teacher · S. Hussain","Posted to Stream","Teacher published an announcement to the class Stream.","info"); toast("Posted to the class"); renderStream(); });
+  }
+  function postCard(p){
+    var col=p.role==="teacher"?"var(--accent)":"var(--sun)";
+    var init=p.author.replace("Candidate ","").replace("Ustadh ","U").slice(0,2).toUpperCase();
+    var statusPill=p.status==="published"?'<span class="pill good"><span class="d"></span>Published</span>':'<span class="pill warn"><span class="d"></span>Awaiting review</span>';
+    var card=el('<div class="postcard"><div class="ph"><div class="postavatar" style="background:'+col+'">'+esc(init)+'</div><div style="flex:1"><div style="font-weight:700;font-size:13.5px">'+esc(p.author)+' <span style="font-weight:600;color:var(--ink-3);font-size:11px">· '+esc(p.tag)+' · '+esc(p.time)+'</span></div></div>'+statusPill+'</div><div class="body">'+esc(p.body)+'</div></div>');
+    if(p.status==="awaiting"){
+      var acts=el('<div class="fieldrow" style="margin-top:12px;gap:8px"></div>');
+      var ap=el('<button class="btn sm good">Approve → publish</button>'); ap.addEventListener("click",function(){p.status="published";p.time="just now";log("Teacher · S. Hussain","Pupil post approved",p.author+" — approved to the class Stream after review.","good");toast("Approved to the class");renderStream();});
+      var hd=el('<button class="btn sm">Hide</button>'); hd.addEventListener("click",function(){p.hidden=true;log("Teacher · S. Hussain","Pupil post kept off-stream",p.author+" — reviewed and not published.","warn");renderStream();});
+      acts.appendChild(ap);acts.appendChild(hd);card.appendChild(acts);
+    }
+    return card;
+  }
+
+  function renderAssistants(){
+    var c=$("#content");c.innerHTML="";var v=el('<div class="view"></div>');
+    v.appendChild(el('<div class="view-head"><h1>Assistants</h1><p>The Claude-native answer to custom classroom “Gems”: teacher-built, subject-specific helpers with guardrails baked in — hints not answers, on-topic only, and “that is one for your teacher” when out of scope. <b>Teacher-provisioned; under-13 is teacher-mediated with no pupil AI accounts.</b> Switch to live and they run on Claude.</p></div>'));
+    var head=el('<div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap"><span class="pill mute"><span class="d"></span>synthetic · gated</span>'+liveControl()+'</div>');
+    v.appendChild(head);
+    var grid=el('<div class="grid cols-2"></div>');
+    assistants.forEach(function(a){
+      var card=el('<button class="gem-card'+(a.id===state.gemSel?" sel":"")+'" data-gem="'+a.id+'"><div style="display:flex;gap:12px;align-items:flex-start"><div class="gem-ico" style="background:'+a.col+'">'+esc(a.ico)+'</div><div style="flex:1"><div style="font-weight:750;font-size:14px">'+esc(a.name)+'</div><div style="font-size:11.5px;color:var(--ink-3);margin-top:1px">'+esc(a.subj)+'</div><div style="font-size:12.5px;color:var(--ink-2);margin-top:6px">'+esc(a.desc)+'</div><div style="margin-top:8px"><span class="chip">'+esc(a.guard)+'</span></div></div></div></button>');
+      card.addEventListener("click",function(){ state.gemSel=a.id; renderAssistants(); });
+      grid.appendChild(card);
+    });
+    v.appendChild(grid);
+    var a=assistants.filter(function(x){return x.id===state.gemSel;})[0]||assistants[0]; state.gemSel=a.id;
+    var msgs=gemChats[a.id]||(gemChats[a.id]=[{role:"bot",text:"Hi — I am "+a.name+". "+a.desc+" Ask me anything for "+a.subj+".",intro:true}]);
+    var chatCard=el('<div class="card" style="margin-top:16px"><div class="hd"><div class="gem-ico" style="width:26px;height:26px;font-size:13px;border-radius:8px;background:'+a.col+'">'+esc(a.ico)+'</div><h3>'+esc(a.name)+'</h3><span class="chip" style="margin-left:auto">'+esc(a.guard)+'</span></div><div class="bd"><div class="chatwrap" id="gemWrap" role="log" aria-live="polite"></div><div class="chatbar"><input type="text" id="gemInput" aria-label="Message '+esc(a.name)+'" placeholder="Ask '+esc(a.name)+'…" /><button class="btn primary" id="gemSend">Send</button></div></div></div>');
+    v.appendChild(chatCard);c.appendChild(v);
+    var wrap=$("#gemWrap",chatCard);
+    msgs.forEach(function(m){ wrap.appendChild(chatMsg(m,a.name)); });
+    wrap.scrollTop=wrap.scrollHeight;
+    wireLiveControl(v);
+    function send(){ var q=($("#gemInput").value||"").trim(); if(!q) return; msgs.push({role:"user",text:q}); $("#gemInput").value=""; var t={role:"bot",text:"…",pending:true}; msgs.push(t); renderAssistants();
+      var fin=function(text,live,model){ t.text=text; t.pending=false; t.live=live; t.model=model; renderAssistants(); };
+      if(state.demoPass){ claudeChat(a.id,q,function(err,text,model){ if(err){ fin(a.sim+"  ·  (simulated — live Claude said: "+err+")",false); } else { fin(text,true,model); } }); }
+      else { setTimeout(function(){ fin(a.sim,false); },350); }
+    }
+    $("#gemSend",chatCard).addEventListener("click",send);
+    $("#gemInput",chatCard).addEventListener("keydown",function(e){ if(e.key==="Enter"){ e.preventDefault(); send(); } });
+  }
+  function chatMsg(m,who){
+    if(m.role==="user") return el('<div class="msg user">'+esc(m.text)+'</div>');
+    var refuse=/ask (your teacher|Ustadh Saqub)|only help from the lesson sources/i.test(m.text||"");
+    var badge=m.pending?'':(m.live?'<span class="who3">'+esc(who)+' · Claude'+(m.model?" · "+esc(m.model):"")+'</span>':(m.intro?'':'<span class="who3">'+esc(who)+' · simulated</span>'));
+    return el('<div class="msg bot'+(refuse?" refuse":"")+'">'+badge+(m.pending?'<span class="mono" style="opacity:.6">…thinking</span>':esc(m.text))+'</div>');
+  }
+
+  function renderNotebook(){
+    var c=$("#content");c.innerHTML="";var v=el('<div class="view"></div>');
+    v.appendChild(el('<div class="view-head"><h1>Notebook — grounded</h1><p>The NotebookLM pattern, Claude-native and safe: it answers <b>only</b> from the teacher’s approved sources, cites which one it used, and when the answer is not in them it says so — “grounded, or silent.” No open-web guessing near children. Switch to live and it runs on Claude.</p></div>'));
+    var head=el('<div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap"><span class="pill acc"><span class="d"></span>grounded · sources only</span>'+liveControl()+'</div>');
+    v.appendChild(head);
+    var grid=el('<div class="grid cols-32"></div>');
+    // sources
+    var sc=el('<div class="card"><div class="hd"><h3>Approved sources</h3><span class="chip" style="margin-left:auto">'+notebookSources.length+'</span></div><div class="bd" style="display:flex;flex-direction:column;gap:8px"></div></div>');
+    var sb=$(".bd",sc);
+    notebookSources.forEach(function(s){ sb.appendChild(el('<div class="srcitem"><div class="st"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.9"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h6"/></svg>'+esc(s.t)+'</div></div>')); });
+    sb.appendChild(el('<div style="font-size:11.5px;color:var(--ink-3);margin-top:4px">Only these reach the model. It cites what it uses; it will not answer beyond them.</div>'));
+    grid.appendChild(sc);
+    // chat
+    var cc=el('<div class="card"><div class="hd"><h3>Ask the notebook</h3></div><div class="bd"><div class="chatwrap" id="nbWrap" role="log" aria-live="polite"></div><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px"><button class="btn sm nbq">What is selection?</button><button class="btn sm nbq">Is the moisture sensor an input?</button><button class="btn sm nbq">Who invented the microchip?</button></div><div class="chatbar"><input type="text" id="nbInput" aria-label="Ask the notebook" placeholder="Ask about the Plant Bot sources…" /><button class="btn primary" id="nbSend">Ask</button></div></div></div>');
+    grid.appendChild(cc);v.appendChild(grid);c.appendChild(v);
+    if(!nbMsgs.length) nbMsgs.push({role:"bot",text:"Ask me about the Plant Bot lesson — I will only answer from the sources on the left, and tell you which one I used.",intro:true});
+    var wrap=$("#nbWrap",cc);
+    nbMsgs.forEach(function(m){ wrap.appendChild(chatMsg(m,"Notebook")); });
+    wrap.scrollTop=wrap.scrollHeight;
+    wireLiveControl(v);
+    function ask(q){ q=(q||"").trim(); if(!q) return; nbMsgs.push({role:"user",text:q}); $("#nbInput").value=""; var t={role:"bot",text:"…",pending:true}; nbMsgs.push(t); renderNotebook();
+      var fin=function(text,live,model){ t.text=text; t.pending=false; t.live=live; t.model=model; renderNotebook(); };
+      if(state.demoPass){ claudeChat("notebook",q,function(err,text,model){ if(err){ var s=nbSim(q); fin(s+"  ·  (simulated)",false); } else { fin(text,true,model); } }); }
+      else { setTimeout(function(){ fin(nbSim(q),false); },350); }
+    }
+    $("#nbSend",cc).addEventListener("click",function(){ ask($("#nbInput").value); });
+    $("#nbInput",cc).addEventListener("keydown",function(e){ if(e.key==="Enter"){ e.preventDefault(); ask($("#nbInput").value); } });
+    Array.prototype.forEach.call(cc.querySelectorAll(".nbq"),function(b){ b.addEventListener("click",function(){ ask(this.textContent); }); });
+  }
+  function nbSim(q){
+    var ql=(q||"").toLowerCase();
+    if(/select|both|path|condition|\bif\b|dry|choose/.test(ql)) return "Selection means Plant Bot chooses ONE path based on a condition — for example, IF the soil is dry THEN water, ELSE wait. It does not do both. [Source: Plant Bot Lesson Pack — Selection]";
+    if(/input|sensor|output|pump|light|process|sense/.test(ql)) return "Plant Bot senses with inputs (a moisture sensor and a light sensor), processes by asking a question about the reading, then acts with outputs (a pump or a light). So the moisture sensor is an INPUT. [Source: Plant Bot Mission Control — Year 5 (slides)]";
+    if(/database|record|store|table|water each/.test(ql)) return "A database stores records Plant Bot can look up — like a table of plants and how much water each needs. [Source: Plant Bot Revision Guide — Databases and safe machine help]";
+    return "I can only help from the lesson sources here — let us ask Ustadh Saqub.";
+  }
+
+  var VIEWS={overview:renderOverview,stream:renderStream,map:renderMap,live:renderLive,marking:renderMarking,insights:renderInsights,assistants:renderAssistants,notebook:renderNotebook,studio:renderStudio,ledger:renderLedger};
+  var CRUMB={overview:"Overview",stream:"Stream",map:"Mission Map",live:"Live Session · Checkpoint 3",marking:"Marker Console",insights:"Insights",assistants:"Assistants",notebook:"Notebook",studio:"Studio",ledger:"Trust Ledger"};
+  function go(view){state.view=view;Array.prototype.forEach.call(document.querySelectorAll(".nav"),function(n){var on=n.getAttribute("data-view")===view;n.classList.toggle("active",on);if(on)n.setAttribute("aria-current","page");else n.removeAttribute("aria-current");});$("#crumb").innerHTML="<b>"+esc(CRUMB[view])+"</b>";(VIEWS[view]||renderOverview)();var h=$("#content h1");if(h){h.setAttribute("tabindex","-1");h.focus();}}
+  function syncRoster(){var t=$("#rosterToggle");t.classList.toggle("off",!gov.rosterNames);t.setAttribute("aria-checked",String(gov.rosterNames));t.querySelector(".txt").textContent=gov.rosterNames?"Roster names shown":"Roster names hidden";}
+
+  Array.prototype.forEach.call(document.querySelectorAll(".nav"),function(n){n.addEventListener("click",function(){go(this.getAttribute("data-view"));});});
+
+  $("#rosterToggle").addEventListener("click",function(){ if(!gov.rosterNames){openReveal();} else {gov.rosterNames=false;log("Teacher · S. Hussain","Roster names hidden","Teacher hid roster names again. Model payload was never affected.","good");syncRoster();go(state.view);} });
+  $("#rosterToggle").addEventListener("keydown",function(e){if(e.key===" "||e.key==="Enter"){e.preventDefault();this.click();}});
+  function openReveal(){
+    var root=$("#modalRoot");
+    var m=el('<div class="scrim"><div class="modal" role="dialog" aria-modal="true" tabindex="-1" aria-labelledby="revTitle" style="max-width:470px"><div class="mh"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--warn)" stroke-width="1.8"><path d="M12 9v4M12 17h.01M10.3 3.9 2 18a2 2 0 0 0 1.7 3h16.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg><h3 id="revTitle">Show roster names in your view?</h3></div><div class="mb"><p style="font-size:13px;color:var(--ink-2)">This reveals names in the <b>teacher’s own view only</b>. It does <b>not</b> change the model payload — names never reach the model either way. Roster access is recorded, so a reason is required.</p><div><label class="label" for="revReason" style="margin-bottom:6px;display:block">Reason (required)</label><input type="text" id="revReason" aria-label="Reason for viewing roster names" style="width:100%" placeholder="e.g. 1:1 feedback follow-up" /></div></div><div class="mf"><button class="btn" id="revCancel">Cancel</button><button class="btn primary" id="revOk">Show &amp; log</button></div></div></div>');
+    root.appendChild(m);var restore=trapFocus(m,m.querySelector(".modal"),close);
+    function close(){restore&&restore();root.innerHTML="";}
+    $("#revCancel",m).addEventListener("click",close);m.addEventListener("click",function(e){if(e.target===m)close();});
+    $("#revOk",m).addEventListener("click",function(){var r=($("#revReason",m).value||"").trim();if(!r){toast("A reason is required to view roster names.");return;}gov.rosterNames=true;log("Teacher · S. Hussain","Roster names viewed (logged)","Teacher viewed roster names in their own view. Reason: '"+r+"'. Model payload unchanged — names never reach the model.","warn");syncRoster();close();go(state.view);});
+  }
+
+  var roleBtns=document.querySelectorAll(".seg [data-role]");
+  Array.prototype.forEach.call(roleBtns,function(rb){rb.addEventListener("click",function(){Array.prototype.forEach.call(roleBtns,function(k){k.classList.remove("on");k.setAttribute("aria-pressed","false");});this.classList.add("on");this.setAttribute("aria-pressed","true");state.role=this.getAttribute("data-role");if(state.role==="admin")go("ledger");else if(state.view==="ledger")go("overview");});});
+
+  $("#themeBtn").addEventListener("click",function(){var r=document.documentElement,cur=r.getAttribute("data-theme");var next=cur==="dark"?"light":cur==="light"?"dark":(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"light":"dark");r.setAttribute("data-theme",next);});
+
+  document.addEventListener("keydown",function(e){
+    if($("#modalRoot").firstChild) return;
+    if(state.view!=="marking") return;
+    var mw=$(".mark-wrap");if(!mw||!mw.contains(document.activeElement)) return;
+    var tag=(e.target.tagName||"").toLowerCase();if(tag==="input"||tag==="textarea") return;
+    var idx=submissions.map(function(s){return s.sid;}).indexOf(state.selSub);
+    if(e.key==="ArrowDown"){e.preventDefault();state.selSub=submissions[Math.min(submissions.length-1,idx+1)].sid;state.revealAI=false;renderMarking();}
+    else if(e.key==="ArrowUp"){e.preventDefault();state.selSub=submissions[Math.max(0,idx-1)].sid;state.revealAI=false;renderMarking();}
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll("svg"),function(s){s.setAttribute("aria-hidden","true");s.setAttribute("focusable","false");});
+  var _origEl=el;
+  el=function(h){var node=_origEl(h);if(node&&node.querySelectorAll)Array.prototype.forEach.call(node.querySelectorAll("svg"),function(s){s.setAttribute("aria-hidden","true");s.setAttribute("focusable","false");});return node;};
+
+  syncRoster();updateBadges();updateEnginePill();go("overview");
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The AI-native classroom — where AI proposes, and a human decides</title>
+<meta name="description" content="A design methodology for putting AI into marking without giving up what makes marking trustworthy: the model proposes, a named human remains the marker of record. By Saqub Hussain." />
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f8f3ea" />
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#061315" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3CradialGradient id='g' cx='40%25' cy='33%25' r='78%25'%3E%3Cstop offset='0%25' stop-color='%23ffe6a3'/%3E%3Cstop offset='34%25' stop-color='%23f6b53f'/%3E%3Cstop offset='72%25' stop-color='%23ef9a24'/%3E%3Cstop offset='100%25' stop-color='%23dd7d14'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='22' fill='%230e2427'/%3E%3Cg transform='translate(50 50) scale(.74) translate(-50 -50)'%3E%3Cpolygon fill='url(%23g)' points='50,2 59.1,31.1 87.5,20.1 70.5,45.3 96.8,60.7 66.4,63.1 70.8,93.2 50,71 29.2,93.2 33.6,63.1 3.2,60.7 29.5,45.3 12.5,20.1 40.9,31.1'/%3E%3C/g%3E%3C/svg%3E" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Solstra" />
+<meta property="og:title" content="The AI-native classroom — where AI proposes, and a human decides" />
+<meta property="og:description" content="A design methodology for putting AI into marking without giving up what makes marking trustworthy. By Saqub Hussain." />
+<meta property="og:url" content="https://classroom.plantbotcomputing.co.uk/thesis" />
+<meta property="og:image" content="https://classroom.plantbotcomputing.co.uk/og-card.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="The AI-native classroom — where AI proposes, and a human decides" />
+<meta name="twitter:description" content="A design methodology for putting AI into marking without giving up what makes marking trustworthy. By Saqub Hussain." />
+<meta name="twitter:image" content="https://classroom.plantbotcomputing.co.uk/og-card.png" />
+<style>
+  :root{
+    /* Solstra — Dawn Paper ground, petrol structure, Solar Gold brilliance. */
+    --bg:#f8f3ea; --surface:#fffdf8; --ink:#132528; --ink-2:#425254; --ink-3:#5a6969; --line:#e4dac7;
+    --accent:#0d5553; --accent-strong:#093a39; --accent-tint:#e0ebe4; --accent-ink:#093f3e;
+    --sun:#d98f16; --sun-bright:#f3a72e; --flare:#ffce5c; --sun-tint:#fbeed3; --sun-ink:#8a5a06; --on-sun:#241605;
+    --warn:#b05c21; --warn-tint:#f7e7d7; --warn-ink:#86431a;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  }
+  @media (prefers-color-scheme:dark){:root{--bg:#061315;--surface:#0d2023;--ink:#eaf1ee;--ink-2:#b5c4c0;--ink-3:#8aa09f;--line:#1c3134;--accent:#43c1ba;--accent-strong:#68d4cd;--accent-tint:#0e3634;--accent-ink:#9fe4de;--sun:#f0b04a;--sun-bright:#f6b53f;--flare:#ffce5c;--sun-tint:#33270e;--sun-ink:#f6d391;--on-sun:#241605;--warn:#d78d4d;--warn-tint:#33210f;--warn-ink:#eec49a;}}
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.65;-webkit-font-smoothing:antialiased;}
+  a{color:var(--accent-ink);}
+  .top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--surface) 88%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);}
+  .top .in{max-width:760px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:12px;}
+  .glyph{width:26px;height:26px;display:grid;place-items:center;flex:none;}
+  .glyph svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 8px rgba(243,167,46,.5)) drop-shadow(0 0 20px rgba(243,167,46,.22));}
+  .top .nm{font-family:var(--serif);font-weight:600;font-size:17px;letter-spacing:-.01em;}
+  .top .nm .o{color:var(--sun);}
+  .top .sp{flex:1;}
+  .btn{display:inline-flex;align-items:center;gap:7px;text-decoration:none;font-size:13px;font-weight:700;padding:8px 13px;border-radius:9px;border:1px solid var(--sun);background:var(--sun-bright);color:var(--on-sun);}
+  .btn:hover{background:var(--flare);}
+  main{max-width:680px;margin:0 auto;padding:40px 24px 64px;}
+  .eyebrow{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--sun-ink);}
+  h1{font-family:var(--serif);font-size:clamp(28px,4.6vw,40px);line-height:1.12;letter-spacing:-.01em;margin:10px 0 8px;text-wrap:balance;}
+  .dek{font-size:18px;color:var(--ink-2);font-family:var(--serif);font-style:italic;margin-bottom:8px;}
+  .byline{font-size:13px;color:var(--ink-3);margin:14px 0 0;padding-bottom:22px;border-bottom:1px solid var(--line);}
+  h2{font-family:var(--serif);font-size:23px;font-weight:600;letter-spacing:-.015em;margin:38px 0 12px;text-wrap:balance;}
+  body::before{content:"";display:block;height:4px;background:linear-gradient(90deg,#08171a,var(--accent) 34%,var(--sun-bright) 74%,var(--flare));}
+  p{margin:0 0 16px;font-size:16.5px;}
+  main p, main li{max-width:65ch;}
+  strong{font-weight:700;}
+  .lead{font-size:18px;}
+  blockquote{margin:20px 0;padding:14px 18px;border-left:3px solid var(--accent);background:var(--accent-tint);color:var(--accent-ink);border-radius:0 10px 10px 0;font-size:15.5px;}
+  ul{padding-left:22px;}
+  li{margin-bottom:8px;font-size:16px;}
+  .rule{margin:34px 0;border:0;border-top:1px solid var(--line);}
+  .cta{margin:30px 0;padding:20px;border:1px solid var(--line);border-radius:12px;background:var(--surface);}
+  .cta h3{margin:0 0 6px;font-size:16px;}
+  .cta p{margin:0 0 14px;font-size:14.5px;color:var(--ink-2);}
+  .note{font-size:13px;color:var(--ink-3);background:var(--warn-tint);border:1px solid color-mix(in srgb,var(--warn) 30%,transparent);color:var(--warn-ink);border-radius:10px;padding:12px 14px;margin:24px 0;}
+  footer{max-width:680px;margin:0 auto;padding:24px;border-top:1px solid var(--line);color:var(--ink-3);font-size:12.5px;line-height:1.6;}
+  footer b{color:var(--ink-2);}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id="solstraGrad" cx="40%" cy="33%" r="78%">
+      <stop offset="0%" stop-color="#ffe6a3"/><stop offset="34%" stop-color="#f6b53f"/><stop offset="72%" stop-color="#ef9a24"/><stop offset="100%" stop-color="#dd7d14"/>
+    </radialGradient>
+    <symbol id="solstraStar" viewBox="0 0 100 100">
+      <polygon fill="url(#solstraGrad)" points="50,2 59.1,31.1 87.5,20.1 70.5,45.3 96.8,60.7 66.4,63.1 70.8,93.2 50,71 29.2,93.2 33.6,63.1 3.2,60.7 29.5,45.3 12.5,20.1 40.9,31.1"/>
+    </symbol>
+  </defs>
+</svg>
+<div class="top"><div class="in"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#solstraStar"/></svg></span><span class="nm">S<span class="o">o</span>lstra</span><span class="sp"></span><a class="btn" href="/classroom">Open the working prototype →</a></div></div>
+
+<main>
+  <div class="eyebrow">Responsible AI in assessment</div>
+  <h1>The AI-native classroom: where AI proposes, and a human decides</h1>
+  <p class="dek">A design methodology for putting AI into marking without giving up the things that make marking trustworthy.</p>
+  <p class="byline">By Saqub Hussain · author of an exam-mapped Reception→Year 11 computing curriculum (<a href="https://plantbotcomputing.co.uk">plantbotcomputing.co.uk</a>) · builder of the working prototype linked above.</p>
+
+  <p class="lead">When a capable model can read a pupil’s answer and produce a fluent, plausible judgement about it in seconds, the temptation is obvious: point it at the pile and let it mark. The question that actually matters is harder, and it is the one worth answering carefully: <strong>where does AI genuinely help with assessment, where is a human non‑negotiable, and how does that line move as the models get better?</strong></p>
+
+  <p>I have had to work that out concretely rather than in the abstract. I authored a complete, exam‑mapped computing curriculum — Reception to Year 11, published openly — and built the assessment estate that sits under it: papers, mark schemes, and a moderation protocol. When I started designing AI into the marking of that work, I had to decide exactly where the machine helps and where a person must stay accountable, against real regulation and a live, safeguarding‑sensitive school context. What follows is the design pattern I use. I call it the <strong>“Legal Spine”</strong>: a small set of load‑bearing rules that let AI accelerate assessment without quietly transferring accountability from a person to a system.</p>
+
+  <p>One thing up front, so no later paragraph has to walk it back: this framework is validated in shadow mode only. It has never been the thing that decided a pupil’s outcome, and I make no claims that it has.</p>
+
+  <h2>The core move: the model proposes, a human remains the marker of record</h2>
+  <p>The single most important design decision is also the simplest to state and the easiest to erode: <strong>a named human being is the marker of record.</strong> The model can draft, surface, flag, and suggest. It does not award, and it does not decide what is correct. The accountable judgement — the mark that goes on the record, the professional decision a regulator or a parent can question — belongs to a person who can explain it and stand behind it.</p>
+  <p>This is not a nicety bolted on at the end. It is the constraint everything else is built to protect. Once “the AI marked it” becomes an acceptable sentence, you have lost the ability to say who is responsible when it is wrong — and it will sometimes be wrong in ways that are confident, fluent, and completely undetectable to a pupil. Keeping a human in the accountable seat is what makes the rest of the acceleration safe.</p>
+
+  <blockquote>You can watch this in the prototype: one synthetic answer is fluent and confidently wrong, and the model reads it as fine — “no rubric conflict.” The human, checking the rubric, is what catches it. That is the whole argument, made concrete.</blockquote>
+
+  <h2>The design pattern</h2>
+  <p>Around that core, four rules do the real work.</p>
+  <p><strong>1. Pseudonymised inputs.</strong> Names and identifying detail are removed <em>before</em> anything reaches the model. The system reasons about an answer, not about a named child. This shrinks the data‑protection surface and removes a whole class of ways the output could be biased by who it thinks it is looking at.</p>
+  <p><strong>2. Shadow mode before anything is live.</strong> The pattern is validated by running the model <em>alongside</em> real human marking and comparing — never by letting it touch a live grade. You learn where it agrees, where it drifts, and where it is confidently wrong, entirely in the shadow of a human process that stays in control.</p>
+  <p><strong>3. A DPIA gate.</strong> No move from shadow validation toward any live use happens without a completed Data Protection Impact Assessment. The gate is deliberately placed at the tempting “we could just switch it on” moment, so that moment forces the paperwork and the sign‑off — not an afterthought once it is already running.</p>
+  <p><strong>4. An under‑13 safeguarding pattern.</strong> For younger pupils the rules tighten: no pupil AI accounts, names removed before any AI processing, teacher‑mediated throughout. Children are not handed direct access to a model, and the model is never handed a child’s identity.</p>
+  <p>Everything is designed to sit inside the regulatory frame it actually has to live in — alignment with Ofqual, JCQ and Qualifications Wales guidance, and UK GDPR. Regulation is not the obstacle here. It is the specification.</p>
+
+  <h2>The same discipline authors the content</h2>
+  <p>The discipline that governs where AI sits in assessment is the same one that governs how the underlying content is made. The curriculum this framework marks against is authored and published openly — 6,775 files, Reception to Year 11, 100% point‑mapped to Pearson Edexcel International GCSE Computer Science (4CP0, all 89 spec points) and ICT (4IT1, all 36 subtopics), and mapped to NCCE Teach Computing and the Curriculum for Wales — with per‑lesson open‑licence provenance on every resource, and at least 10% double‑marking on the assessment side. Knowing exactly where each item came from, keeping taught and tested content structurally aligned, and requiring an auditable trail is the content‑side version of the same principle: a named human who can stand behind the result.</p>
+
+  <h2>How the line moves</h2>
+  <p>The reason this has to be a <em>design</em> discipline and not a fixed rulebook is that the models keep improving. As they get more reliable, more of the <em>drafting and surfacing</em> work can defensibly shift to the machine — better first‑pass feedback, better flagging of answers that need a second look, better consistency checks across a pile. What does <strong>not</strong> move, no matter how good the model gets, is the accountable judgement. Reliability is not the same as accountability. A model can become good enough to draft a mark long before there is any world in which “the model is accountable for the mark” is a coherent sentence. The methodology is built so that improving capability expands what AI <em>assists with</em> while the human‑accountability core stays exactly where it is — and each new capability earns a task by proving itself in shadow mode on that specific task, measured against the human standard, before it is trusted anywhere near a live decision.</p>
+
+  <h2>A checklist for anyone putting AI into assessment</h2>
+  <ul>
+    <li><strong>Who is the marker of record?</strong> Name a person. If the honest answer is “the system,” stop.</li>
+    <li><strong>Is identifying data removed before the model sees the work?</strong> If not, fix that first.</li>
+    <li><strong>Have you run it in shadow mode against real human marking?</strong> If it has never been compared to a human on live‑shaped work, you do not yet know what it does.</li>
+    <li><strong>Is there a gate — a DPIA or equivalent — between validation and any live use?</strong> And is it placed at the tempting moment, not after it?</li>
+    <li><strong>For under‑13s: no pupil accounts, no names to the model, a teacher in the loop?</strong> Non‑negotiable.</li>
+    <li><strong>Which regulations actually apply, and is the design shaped to them?</strong> Treat them as the spec, not the enemy.</li>
+    <li><strong>What claims are you making about outcomes — and can you back them?</strong> “Validated in shadow mode” and “improves results” are very different sentences. Only say the one that is true.</li>
+  </ul>
+  <p>The last one matters most, because it is the easiest to get wrong under commercial pressure. The strongest thing you can say about a responsible system is often the most modest: <em>here is exactly what it does, here is what it does not, and here is the human who is accountable when it matters.</em></p>
+
+  <div class="cta">
+    <h3>See it working</h3>
+    <p>The prototype puts this pattern on screen: a mission‑structured Plant Bot unit, model‑proposed response patterns a teacher reviews, human‑first marking, and a governance console where the guardrails are locked on, not optional. You can switch the marking engine from simulated to live Claude behind a gated proxy.</p>
+    <a class="btn" href="/classroom">Open the Solstra prototype →</a>
+  </div>
+
+  <div class="note"><strong>Honest boundary.</strong> This is a concept prototype, with simulated or gated‑live AI and wholly synthetic, pseudonymised records. It shows no real pupil results and makes no attainment, progress or improvement claim. The curriculum referenced is authored and published — not “adopted.” It is not affiliated with Anthropic or Google.</div>
+</main>
+
+<footer><b>The AI-native classroom</b> — a thesis and a working prototype by Saqub Hussain. The curriculum is authored and published at <a href="https://plantbotcomputing.co.uk">plantbotcomputing.co.uk</a>. This page and the prototype are concept work: simulated or gated‑live AI, synthetic and pseudonymised data throughout, no real learner outcomes, and no affiliation with Anthropic or Google.</footer>
+</body>
+</html>
